@@ -1,0 +1,5 @@
+pytorch
+spacy
+numpy
+pyplot
+matplotlib
