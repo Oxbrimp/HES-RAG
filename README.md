@@ -6,6 +6,22 @@
 - Investigation entails if combining hybrid document retrieval with domain-adapted LLM fine-tuning improves the reliability (and accuracy) of multi-hop question answering
 
 
+**Calling Entry Point Main.py**
+* (ie): For a training loop using the pipeline, and a 'RAG' system
+```
+python3 main.py --training -p "rag"
+```
+
+**Entering Virtual Environment**
+```
+source env/bin/activate
+```
+alterantively for windows
+```
+env\Scripts\activate.bat
+```
+
+
 **Requirements**
 * Pyplot
 * Matplotlib
