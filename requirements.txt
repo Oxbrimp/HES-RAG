@@ -3,3 +3,4 @@ spacy
 numpy
 pyplot
 matplotlib
+datasets
