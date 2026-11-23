@@ -3,3 +3,5 @@ spacy
 matplotlib
 numpy
 datasets
+huggingface_hub
+setuptools
