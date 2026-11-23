@@ -2,7 +2,7 @@ from datasets import load_dataset
 
 
 class HotPotDataLoader:
-    def __init__(self, dataset_reference="hotpot_qa"):
+    def __init__(self, dataset_reference="hotpotqa/hotpot_qa"):
         self.dataset_link = dataset_reference
         self.dataset = load_dataset(self.dataset_link, "distractor")
     
