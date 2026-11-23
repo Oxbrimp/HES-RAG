@@ -1,5 +1,6 @@
 from datasets import load_dataset
 
+import huggingface_hub
 
 class HotPotDataLoader:
     def __init__(self, dataset_reference="hotpotqa/hotpot_qa"):
