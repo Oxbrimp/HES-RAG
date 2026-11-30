@@ -1,5 +1,11 @@
 from datasets import load_dataset
 
+# Relevant imports to handling Mistral Config.
+from mistralai import Mistral
+import os 
+
+
+
 import faiss
 import numpy as np 
 
@@ -109,6 +115,11 @@ class RagPipeline:
         self.embeddings = None
         self.index = None
 
+        self.client = Mistral(api_key=os.environ["mstrl_3XFT4b7cmjdXMYDVlbbLycKs7F6i9Cnk_4lq8i0"])
+
+
+        
+
     def build_corpus(self):
         print("Building Corpus Selection: \n")
         combined_dataset = list(self.data_loader.train_data) + list(self.data_loader.validation_data)
@@ -177,6 +188,25 @@ class RagPipeline:
         Answer : 
 
         """
+    
+    def generate_answer(self, question, k = 5):
+        retrieved_documents = self.retrieve(question, k)
+        docs = [item['document'] for item in retrieved_documents]
+
+        prompt = self.build_prompt(question, docs)
+        # Alternative
+        #response = self.client.chat.complete(model="mistral-large-latest", 
+
+        response = self.client.chat.complete(model="mistral-small-latest", 
+            messages = [
+                {
+                    "role" : "user", 
+                    "content" : prompt
+                }
+            ]
+        )
+
+        return response.choices[0].message.content
 
     def inspect_retrieval(self, question, k = 5):
         docs = self.retrieve(question, k)
@@ -215,6 +245,8 @@ class RagPipeline:
     """
 
 
+
+
 # %!%!%! Experimental only for direct querying %!%!%!%
 if __name__ == "__main__":
     #r_p = RagPipeline()
@@ -230,3 +262,14 @@ if __name__ == "__main__":
     sample = rag.data_loader.get_sample(1) # For Testing only
     question = sample['question']
     rag.inspect_retrieval(question)
+
+    answer = rag.generate_answer(question)
+    print('\n Generated Answer : ')
+    print(answer)
+
+    print('\n Ideal Answer')
+    print(sample['answer'])
+
+    print("\n Supporting Titles : ")
+    for title in sample["supporting_facts"]["title"]:
+        print(title)
