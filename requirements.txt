@@ -5,3 +5,6 @@ numpy
 datasets
 huggingface_hub
 setuptools
+faiss-cpu
+mistralai
+sentence_transformers

@@ -1,6 +1,45 @@
 from datasets import load_dataset
 
+import faiss
+import numpy as np 
+
+# Used for generation of embeddings ( small model ) 
+from sentence_transformers import SentenceTransformer
+
+# ^^^ Properties for sentence transformer system ^^^
+encoder = SentenceTransformer("BAAI/bge-small-en-v1.5") # small (english) model
+
+
+
 import huggingface_hub
+
+# Retrieval corpus construction
+class CorpusBuilder:
+    def __init__(self):
+        self.documents = []
+
+    def build(self, dataset):
+        seen = set()
+
+        for sample in dataset:
+            titles = sample['context']['title']
+            sentences = sample['context']['sentences']
+
+            for title, sent_list in zip(titles, sentences):
+                paragraph = " ".join(sent_list)
+
+                key = (title, paragraph)
+                if key not in seen:
+                    seen.add(key)
+                    self.documents.append(
+                        {
+                            "title" : title,
+                            "text" : paragraph
+                        }
+                    )
+        
+        return self.documents
+
 
 class HotPotDataLoader:
     def __init__(self, dataset_reference="hotpotqa/hotpot_qa"):
@@ -64,9 +103,103 @@ class HotPotDataLoader:
 class RagPipeline:
     def __init__(self):
         self.data_loader = HotPotDataLoader()
+        self.corpus_builder = CorpusBuilder()
 
-        # :[
+        self.documents = None
+        self.embeddings = None
+        self.index = None
 
+    def build_corpus(self):
+        print("Building Corpus Selection: \n")
+        combined_dataset = list(self.data_loader.train_data) + list(self.data_loader.validation_data)
+
+        self.documents = self.corpus_builder.build(combined_dataset)
+
+        print(f"Corpus Size : {len(self.documents)}")
+
+    def build_embeddings(self):
+        print("Generating Embeddings")
+
+        #texts = [ doc["text"] for doc in self.documents]
+
+        texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
+
+        # Embedding normalised, and unit length (later under FAISS) will be evaluated 
+        # Under Cosine Similarity
+        embeddings = encoder.encode(texts, show_progress_bar=True, convert_to_numpy=True, normalize_embeddings=True)
+        self.embeddings = embeddings
+
+    # Generating allocated indexes for elements
+    def build_index(self):
+        print("BUILDING FAISS Indx")
+        dimension  = self.embeddings.shape[1]
+
+        self.index = faiss.IndexFlatIP(dimension)
+
+        self.index.add(self.embeddings.astype("float32"))
+
+        print(f"Indexed {self.index.ntotal} documents")
+
+    # For querying and getting the index
+    def retrieve(self, question, k = 5):
+        query_embedding = encoder.encode(question, convert_to_numpy=True, normalize_embeddings=True)
+
+        scores, indices = self.index.search(np.array([query_embedding]).astype("float32"),k)
+
+        retrieved_documents = []
+
+        for score, idx in zip(scores[0], indices[0]):
+            retrieved_documents.append(
+                {
+                    "document" : self.documents[idx],
+                    "score" : float(score)
+                }
+            )
+
+        #for idx in indices[0]:
+        #    retrieved_documents.append(self.documents[idx])
+
+        return retrieved_documents
+
+    def build_prompt(self, question, documents):
+        # ( query & passage ) 
+        context = "\n".join([f"{doc['title']} : {doc['text']}" for doc in documents])
+
+        # Answer question using only retrieved context
+        # Few-Shot Prompt answering technique on LLM
+        return f""" 
+
+        You are a multi-hop question answering system, using the provided context given only.
+        If the answer cannot be determined from the context, respond with : "Insufficient Information"
+
+        Context : {context}
+        Question : {question}
+        Answer : 
+
+        """
+
+    def inspect_retrieval(self, question, k = 5):
+        docs = self.retrieve(question, k)
+        print(f"\n Question : {question}\n")
+        
+        for i, item in enumerate(docs, 1):
+            doc = item['document']
+            score = item['score']
+
+            print(f"{i} : {doc['title']} "
+            f"(Score : {score:.4f})")
+
+
+            print(doc['text'][:200])
+            print("---- ---- ---- ----")
+    
+    def initialise(self):
+        self.build_corpus()
+        self.build_embeddings()
+        self.build_index()
+
+
+    """
     def train(self):
         train_data = self.data_loader.train_data
 
@@ -79,12 +212,21 @@ class RagPipeline:
 
         # WIP 
         # Retrieve documents / Generates Answers / Evaluate Performance
+    """
+
 
 # %!%!%! Experimental only for direct querying %!%!%!%
 if __name__ == "__main__":
     #r_p = RagPipeline()
     #r_p.execute_sample_test(1) # Test pipeline on index 1 
 
-    data_loader = HotPotDataLoader()
-    print(data_loader.retrieve_dataset_size())
-    data_loader.inspect_sample(1)
+    #data_loader = HotPotDataLoader()
+    #print(data_loader.retrieve_dataset_size())
+    #data_loader.inspect_sample(1)
+
+    rag = RagPipeline()
+    rag.initialise()
+
+    sample = rag.data_loader.get_sample(1) # For Testing only
+    question = sample['question']
+    rag.inspect_retrieval(question)
