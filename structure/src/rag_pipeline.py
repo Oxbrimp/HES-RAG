@@ -3,7 +3,7 @@ from datasets import load_dataset
 # Relevant imports to handling Mistral Config.
 from mistralai import Mistral
 import os 
-
+import bm25s # Used instead of bm25 as it would be too slow on corpus of this size
 
 
 import faiss
@@ -115,7 +115,18 @@ class RagPipeline:
         self.embeddings = None
         self.index = None
 
-        self.client = Mistral(api_key=os.environ["mstrl_3XFT4b7cmjdXMYDVlbbLycKs7F6i9Cnk_4lq8i0"])
+        self.corpus_texts = None
+        self.bm25 = None 
+
+        self.corpus_texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
+        doc_ids, scores = self.bm25.retrieve(query_tokens, k=k)
+
+        api_key = os.getenv("MISTRAL_API_KEY")
+
+        if not api_key:
+            raise ValueError("MISTRAL_API_KEY Environment not Found")
+        
+        self.client = Mistral(api_key=api_key)
 
 
         
@@ -139,6 +150,38 @@ class RagPipeline:
         # Under Cosine Similarity
         embeddings = encoder.encode(texts, show_progress_bar=True, convert_to_numpy=True, normalize_embeddings=True)
         self.embeddings = embeddings
+
+    # BM25 Approach
+    def build_embeddings(self):
+        print("Generating Embeddings")
+
+        self.embeddings = encoder.encode(
+            self.corpus_texts,
+            show_progress_bar=True,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            batch_size=128, # Can look into adjusting for different eval. metrics
+        )
+
+    def build_bm25(self):
+        print("Building BM25 Index")
+
+        corpus_tokens = bm25s.tokenize(self.corpus_texts, stopwords="en")
+        self.bm25 = bm25s.BM25()
+        self.bm25.index(corpus_tokens)
+    
+
+    # top k=5 : adjust for metrics(?)
+    def retrieve_bm25(self, question, k=5):
+        query_tokens = bm25s.tokenize(question, stopwords="en")
+        doc_ids, score = self.bm25.retrieve(query_tokens, k=k)
+
+        return [
+            {"document" : self.documents[idx], "score" : float(score)}
+            for idx, score in zip(doc_ids[0], scores[0])
+        ]
+
+
 
     # Generating allocated indexes for elements
     def build_index(self):
@@ -227,6 +270,8 @@ class RagPipeline:
         self.build_corpus()
         self.build_embeddings()
         self.build_index()
+
+        self.build_bm25()
 
 
     """
