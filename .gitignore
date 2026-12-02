@@ -1,4 +1,13 @@
-*/.env
-venv
+# Environment variables
+**/.env
+
+# Virtual environments
+.venv/
 env/
 /env
+
+# python stuff
+__pycache__/
+
+# Vscode settings
+.vscode/

@@ -115,7 +115,7 @@ class RagPipeline:
         self.embeddings = None
         self.index = None
 
-        self.client = Mistral(api_key=os.environ["mstrl_3XFT4b7cmjdXMYDVlbbLycKs7F6i9Cnk_4lq8i0"])
+        self.client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 
         
