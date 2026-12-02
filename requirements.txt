@@ -7,4 +7,5 @@ huggingface_hub
 setuptools
 faiss-cpu
 mistralai
+openai
 sentence_transformers
