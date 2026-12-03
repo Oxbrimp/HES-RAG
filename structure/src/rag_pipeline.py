@@ -19,6 +19,10 @@ encoder = SentenceTransformer("BAAI/bge-small-en-v1.5") # small (english) model
 
 import huggingface_hub
 
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+os.makedirs(DATA_DIR, exist_ok=True)
+
+
 # Retrieval corpus construction
 class CorpusBuilder:
     def __init__(self):
@@ -118,8 +122,10 @@ class RagPipeline:
         self.corpus_texts = None
         self.bm25 = None 
 
-        self.corpus_texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
-        doc_ids, scores = self.bm25.retrieve(query_tokens, k=k)
+        #self.corpus_texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
+        #doc_ids, scores = self.bm25.retrieve(query_tokens, k=k)
+
+
 
         api_key = os.getenv("MISTRAL_API_KEY")
 
@@ -137,8 +143,11 @@ class RagPipeline:
 
         self.documents = self.corpus_builder.build(combined_dataset)
 
+        self.corpus_texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
+
         print(f"Corpus Size : {len(self.documents)}")
 
+    """
     def build_embeddings(self):
         print("Generating Embeddings")
 
@@ -150,6 +159,36 @@ class RagPipeline:
         # Under Cosine Similarity
         embeddings = encoder.encode(texts, show_progress_bar=True, convert_to_numpy=True, normalize_embeddings=True)
         self.embeddings = embeddings
+    """
+
+    ## Saving method for embeddings
+    def save_embeddings(self, filename="embeddings.npy"):
+        filepath = os.path.join(DATA_DIR, filename)
+        np.save(filepath, self.embeddings)
+
+        print("Saved Embeddings to %s" % filepath)
+
+    def load_embeddings(self, filename="embeddings.npy"):
+        filepath = os.path.join(DATA_DIR, filename)
+        self.embeddings = np.load(filepath)
+
+        print("Loaded Embeddings from %s" % filepath)
+
+    def save_index(self, filename="hotpot.index"):
+
+        filepath = os.path.join(DATA_DIR, filename)
+
+        faiss.write_index(self.index, filepath)
+        print("Saved Index to %s" %filename)
+
+    def load_index(self, filename="hotpot.index"):
+
+        filepath = os.path.join(DATA_DIR, filename)
+
+        self.index = faiss.read_index(filepath)
+        print("Loaded Index from %s" %filename)
+
+    
 
     # BM25 Approach
     def build_embeddings(self):
@@ -174,7 +213,7 @@ class RagPipeline:
     # top k=5 : adjust for metrics(?)
     def retrieve_bm25(self, question, k=5):
         query_tokens = bm25s.tokenize(question, stopwords="en")
-        doc_ids, score = self.bm25.retrieve(query_tokens, k=k)
+        doc_ids, scores = self.bm25.retrieve(query_tokens, k=k)
 
         return [
             {"document" : self.documents[idx], "score" : float(score)}
@@ -265,13 +304,37 @@ class RagPipeline:
 
             print(doc['text'][:200])
             print("---- ---- ---- ----")
+
+
+    # [!] Current setup means both must exist
+    def cache_exists(self):
+        embeddings_file = os.path.join(DATA_DIR, "embeddings.npy")
+        index_file = os.path.join(DATA_DIR, "hotpot.index")
+
+        return (os.path.exists(embeddings_file) and os.path.exists(index_file))
+
     
     def initialise(self):
         self.build_corpus()
-        self.build_embeddings()
-        self.build_index()
+
+        if self.cache_exists():
+            print("\n Loading Cached Embeddings & Index")
+            self.load_embeddings()
+            self.load_index()
+
+        else:
+            print("\n No Cache Found : Constructing Embeddings")
+        
+
+            self.build_embeddings()
+            self.build_index()
+            
+            self.save_embeddings()
+            self.save_index()
+
 
         self.build_bm25()
+            
 
 
     """
@@ -288,6 +351,7 @@ class RagPipeline:
         # WIP 
         # Retrieve documents / Generates Answers / Evaluate Performance
     """
+
 
 
 
