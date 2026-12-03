@@ -3,26 +3,8 @@ import os, json
 from pathlib import Path
 
 from .hotpot_loader import HotPotDataLoader
-from .llm_client import LLMClient
-from .utils import process_supporting_facts
-
-models = {
-    "mistral": {
-        "api_key": os.environ['MISTRAL_API_KEY'],
-        "base_url": "https://api.mistral.ai/v1",
-        "model": "mistral-small-latest"
-    },
-    "openrouter": {
-        "api_key": os.environ['OPENRTR_API_KEY'],
-        "base_url": "https://openrouter.ai/api/v1",
-        "model": "openrouter/free"
-    },
-    "local": {
-        "api_key": os.environ['LOCAL_API_KEY'],
-        "base_url": "http://127.0.0.1:8889/v1",
-        "model": "unsloth/Qwen3-14B-GGUF:UD-Q4_K_XL"
-    }
-}
+from .llm_client import LLMClient, MODELS
+from .utils import process_supporting_facts, f1_score
 
 file_dir = Path(__file__).resolve().parent
 OUTPUT_FOLDER = file_dir.parent / "outputs"
@@ -41,7 +23,7 @@ class PromptPipeline:
             context = "\n".join([f"{title} : {documents[title]}" for title in documents])
 
         # Answer question using only retrieved context
-        # Zero-Shot Prompt answering technique on LLM
+        # Few-Shot Prompt answering technique on LLM
         return f""" 
 
         You are a precise question-answering system.
@@ -91,7 +73,7 @@ class PromptPipeline:
             self.data_loader.validation_data
         )
 
-        correct = 0
+        correct_answers = {}
 
         sample_size = min(validation_size, limit)
 
@@ -110,9 +92,7 @@ class PromptPipeline:
             )
 
             predictions[sample["id"]] = prediction
-
-            if sample['answer'] == prediction:
-                correct += 1
+            correct_answers[sample["id"]] = sample['answer']
 
             print(
                 f"[{i+1}/{sample_size}] "
@@ -120,13 +100,18 @@ class PromptPipeline:
                 f"{prediction}"
             )
 
-        print(f'Accuracy: {correct/sample_size}')
+        score = 0
+        for id in predictions:
+            score += f1_score(
+                predictions[id], correct_answers[id]
+            )[0]
+        print(f'Average F1 score: {score/sample_size}')
 
         # with open(OUTPUT_FOLDER / f'prompting_{dataset_split}_set.txt', 'w') as f:
         #     json.dump(predictions, f, indent=2)
 
 if __name__ == '__main__':
 
-    llm = LLMClient(**models['local'])
+    llm = LLMClient(**MODELS['groq'])
     p = PromptPipeline(llm_client=llm)
     p.run('validation', 10)
