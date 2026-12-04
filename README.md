@@ -5,6 +5,7 @@
 
 - Investigation entails if combining hybrid document retrieval with domain-adapted LLM fine-tuning improves the reliability (and accuracy) of multi-hop question answering
 
+**For Testing : Please use random seed 142 for reproducibility**
 
 **Calling Entry Point Main.py**
 * (ie): For a training loop using the pipeline, and a 'RAG' system
