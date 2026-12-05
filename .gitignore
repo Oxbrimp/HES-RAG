@@ -6,3 +6,10 @@ env/
 documents.pkl
 data/
 __pycache__
+
+# Vscode settings
+.vscode/
+
+# Model weights
+structure/data/models/
+*.safetensors
