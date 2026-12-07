@@ -1,3 +1,4 @@
+import argparse
 from typing import Literal
 import os, json
 from pathlib import Path
@@ -94,7 +95,10 @@ class PromptPipeline:
         #     json.dump(predictions, f, indent=2)
 
 if __name__ == '__main__':
-
-    llm = LLMClient(**MODELS['groq'])
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--model', '-m', default='groq', required=False,
+                        help='choose the model to generate the answer')    
+    args = parser.parse_args()
+    llm = LLMClient(**MODELS[args.model])
     p = PromptPipeline(llm_client=llm)
     p.run('validation', 10)
