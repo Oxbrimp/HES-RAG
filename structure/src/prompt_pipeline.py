@@ -25,7 +25,9 @@ class PromptPipeline:
             for path in sorted(directory.glob("*.txt"))
         }
 
-    def create_prompt(self, question, documents=None, template=None):
+    def create_prompt(
+        self, question, documents=None, template=None, example_exclude_id=None
+    ):
 
         context = ""
         if documents:
@@ -34,12 +36,58 @@ class PromptPipeline:
 
         if template is None:
             raise ValueError("A prompt template must be supplied")
-        return template.replace("{context}", context).replace("{question}", question)
+        examples = (
+            self.format_training_examples(exclude_id=example_exclude_id)
+            if "{examples}" in template else ""
+        )
+        return (
+            template.replace("{examples}", examples)
+            .replace("{context}", context)
+            .replace("{question}", question)
+        )
 
-    def ask_model(self, question, supporting_facts, template):
+    def format_training_examples(self, count=2, exclude_id=None):
+        examples = []
+        for sample in self.data_loader.train_data:
+            if sample["id"] == exclude_id:
+                continue
+
+            context_by_title = dict(zip(
+                sample["context"]["title"],
+                sample["context"]["sentences"],
+            ))
+            supporting_context = defaultdict(list)
+            for title, sentence_id in zip(
+                sample["supporting_facts"]["title"],
+                sample["supporting_facts"]["sent_id"],
+            ):
+                supporting_context[title].append(
+                    context_by_title[title][sentence_id]
+                )
+
+            context = "\n".join(
+                f"{title} : {' '.join(sentences)}"
+                for title, sentences in supporting_context.items()
+            )
+            examples.append(
+                f"Context:\n{context}\n"
+                f"Question: {sample['question']}\n"
+                f"Answer: {sample['answer']}"
+            )
+            if len(examples) == count:
+                break
+
+        return "\n\n".join(examples)
+
+    def ask_model(self, question, supporting_facts, template, example_exclude_id=None):
 
         response = self.client.generate(
-            self.create_prompt(question, supporting_facts, template)
+            self.create_prompt(
+                question,
+                supporting_facts,
+                template,
+                example_exclude_id,
+            )
         )
 
         return response
@@ -76,7 +124,10 @@ class PromptPipeline:
                     supporting_facts[title] += processed_context[title][sent_id]
                 
                 prediction = self.ask_model(
-                    sample["question"], supporting_facts, template
+                    sample["question"],
+                    supporting_facts,
+                    template,
+                    example_exclude_id=sample["id"],
                 )
                 predictions[sample["id"]] = prediction
                 correct_answers[sample["id"]] = sample['answer']
