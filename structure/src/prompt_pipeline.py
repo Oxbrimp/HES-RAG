@@ -10,6 +10,7 @@ from .utils import f1_score
 file_dir = Path(__file__).resolve().parent
 OUTPUT_FOLDER = file_dir.parent / "outputs"
 PROMPTS_DIR = file_dir.parent / "prompts"
+LOW_SCORE_THRESHOLD = 0.5
 
 class PromptPipeline:
 
@@ -45,15 +46,17 @@ class PromptPipeline:
 
     def run(self, dataset_split: Literal['train', 'validation'], limit=10):
 
-        validation_size = len(
-            self.data_loader.validation_data
-        )
-        sample_size = min(validation_size, limit)
+        split_data = {
+            'train': self.data_loader.train_data,
+            'validation': self.data_loader.validation_data,
+        }[dataset_split]
+        sample_size = min(len(split_data), limit)
 
         for prompt_name, template in self.load_prompts().items():
             print(f'Running prompt template: {prompt_name}')
             predictions = {}
             correct_answers = {}
+            low_score_samples = []
 
             for i in range(sample_size):
                 sample = self.data_loader.get_sample(
@@ -78,6 +81,17 @@ class PromptPipeline:
                 predictions[sample["id"]] = prediction
                 correct_answers[sample["id"]] = sample['answer']
 
+                sample_f1 = f1_score(prediction, sample['answer'])[0]
+                if sample_f1 < LOW_SCORE_THRESHOLD:
+                    low_score_samples.append({
+                        "id": sample["id"],
+                        "context": dict(supporting_facts),
+                        "question": sample["question"],
+                        "actual_answer": sample["answer"],
+                        "predicted_answer": prediction,
+                        "f1_score": sample_f1,
+                    })
+
                 print(
                     f"[{i+1}/{sample_size}] "
                     f"{sample['answer']} | "
@@ -89,16 +103,37 @@ class PromptPipeline:
                 score += f1_score(
                     predictions[id], correct_answers[id]
                 )[0]
-            print(f'{prompt_name} average F1: {score/sample_size}')
+            average_f1 = score / sample_size if sample_size else 0
+            print(f'{prompt_name} average F1: {average_f1}')
 
-        # with open(OUTPUT_FOLDER / f'prompting_{dataset_split}_set.txt', 'w') as f:
-        #     json.dump(predictions, f, indent=2)
+            low_score_folder = OUTPUT_FOLDER / "low_score_samples"
+            low_score_folder.mkdir(parents=True, exist_ok=True)
+            model_slug = self.client.model.replace("/", "_").replace(":", "_")
+            output_path = low_score_folder / (
+                f"{dataset_split}_{prompt_name}_{model_slug}.json"
+            )
+            with output_path.open("w", encoding="utf-8") as output_file:
+                json.dump({
+                    "prompt": prompt_name,
+                    "model": self.client.model,
+                    "dataset_split": dataset_split,
+                    "f1_threshold": LOW_SCORE_THRESHOLD,
+                    "samples": low_score_samples,
+                }, output_file, indent=2, ensure_ascii=False)
+            print(
+                f'Saved {len(low_score_samples)} samples below F1 '
+                f'{LOW_SCORE_THRESHOLD} to {output_path}'
+            )
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', '-m', default='groq', required=False,
-                        help='choose the model to generate the answer')    
+                        help='choose the model to generate the answer')
+    parser.add_argument('--dataset', '-d', default='validation', choices=['train','validation'], required=False,
+                        help='choose the dataset (either train or validation)')  
+    parser.add_argument('--limit', '-l', default=10, required=False, type=int,
+                        help='number of samples to run')  
     args = parser.parse_args()
     llm = LLMClient(**MODELS[args.model])
     p = PromptPipeline(llm_client=llm)
-    p.run('validation', 10)
+    p.run(args.dataset, args.limit)
