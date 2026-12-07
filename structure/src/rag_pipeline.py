@@ -5,7 +5,9 @@ from mistralai import Mistral
 import os 
 import bm25s # Used instead of bm25 as it would be too slow on corpus of this size
 
-
+import time
+import pickle
+import torch
 from hotpot_loader import HotPotDataLoader, CorpusBuilder
 
 import faiss
@@ -15,16 +17,23 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 # ^^^ Properties for sentence transformer system ^^^
-encoder = SentenceTransformer("BAAI/bge-small-en-v1.5") # small (english) model
+device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+print("Currently Running on Device %s" % device)
 
+
+encoder = SentenceTransformer("BAAI/bge-small-en-v1.5", device=device) # small (english) model
+
+# For the purposes of speeding up embedding creation
+if device == "cuda":
+    encoder.half()
+
+encoder.max_seq_length = 256
 
 
 import huggingface_hub
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
-
-
 
 
 
@@ -86,6 +95,21 @@ class RagPipeline:
 
         print("Saved Embeddings to %s" % filepath)
 
+    def save_documents(self, filename="documents.pkl"):
+        filepath = os.path.join(DATA_DIR, filename)
+    
+        with open(filepath, "wb") as f:
+            pickle.dump(self.documents, f)
+    
+    def load_documents(self, filename="documents.pkl"):
+        filepath = os.path.join(DATA_DIR, filename)
+
+        with open(filepath, "rb") as f:
+            self.documents = pickle.load(f)
+        
+        self.corpus_texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
+
+
     def load_embeddings(self, filename="embeddings.npy"):
         filepath = os.path.join(DATA_DIR, filename)
         self.embeddings = np.load(filepath)
@@ -108,10 +132,24 @@ class RagPipeline:
 
     
 
-    # BM25 Approach
-    def build_embeddings(self):
+    def build_embeddings(self, chunk_size = 50000):
         print("Generating Embeddings")
 
+        parts = []
+        for start in range(0, len(self.corpus_texts),chunk_size):
+            chunk = self.corpus_texts[start:start + chunk_size]
+            parts.append(encoder.encode(
+                chunk,
+                show_progress_bar=True,
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+                batch_size=128, # Can look into adjusting for different eval. metrics
+            )
+        )
+
+        self.embeddings = np.vstack(parts)
+
+        """
         self.embeddings = encoder.encode(
             self.corpus_texts,
             show_progress_bar=True,
@@ -119,6 +157,7 @@ class RagPipeline:
             normalize_embeddings=True,
             batch_size=128, # Can look into adjusting for different eval. metrics
         )
+        """
 
     def build_bm25(self):
         print("Building BM25 Index")
@@ -231,9 +270,46 @@ class RagPipeline:
 
         return (os.path.exists(embeddings_file) and os.path.exists(index_file))
 
+    def documents_exist(self):
+        filepath = os.path.join(DATA_DIR, "documents.pkl")
+        
+        return os.path.exists(filepath)
+
+
+    def save_bm25(self, directory="bm25_index"):
+        path = os.path.join(DATA_DIR, directory)
+        self.bm25.save(path)
+
+        print("Saved BM25 to %s" % path)
     
+    def load_bm25(self, directory="bm25_index"):
+        path = os.path.join(DATA_DIR, directory)
+
+        self.bm25 = bm25s.BM25.load(path)
+        print("Loaded BM25 from %s" % path)
+    
+    def bm25_exists(self):
+        path = os.path.join(DATA_DIR, "bm25_index")
+        return os.path.exists(path)
+
     def initialise(self):
-        self.build_corpus()
+        #self.build_corpus()
+
+
+        if self.documents_exist():
+            print("Loading Cached Documents")
+            self.load_documents()
+            print("Loaded %s Documents" % len(self.documents))
+        else:
+            print("Building Corpus")
+            self.build_corpus()
+
+            print(f"Documents {len(self.documents)}")
+            print("Unique Titles Entail : \n")
+            print(f"{len(set(doc['title'] for doc in self.documents))}")
+
+            self.save_documents()
+
 
         if self.cache_exists():
             print("\n Loading Cached Embeddings & Index")
@@ -244,15 +320,31 @@ class RagPipeline:
             print("\n No Cache Found : Constructing Embeddings")
         
 
+            start = time.time()
             self.build_embeddings()
+
+            print(f"Embedding Process elapsed : {time.time() - start:.2f} s")
+
             self.build_index()
             
             self.save_embeddings()
             self.save_index()
 
 
-        self.build_bm25()
+        #self.build_bm25()
             
+        if self.bm25_exists():
+            print("Loading BM25 Index")
+            self.load_bm25()
+        else:
+            print("Building BM25 Index")
+        
+            start = time.time()
+            self.build_bm25()
+
+            print(f"BM25 Evaluation elapsed : {time.time() - start:.2f} seconds")
+
+            self.save_bm25()
 
 
     """

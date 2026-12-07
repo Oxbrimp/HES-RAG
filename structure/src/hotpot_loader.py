@@ -1,5 +1,7 @@
 
 
+from datasets import load_dataset
+
 
 # Retrieval corpus construction
 class CorpusBuilder:
