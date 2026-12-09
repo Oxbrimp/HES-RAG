@@ -1,6 +1,100 @@
 
 
+# HES-RAG Pipeline
+
+# [1] Candidate Gen. : BM25 + (FAISS) fused with Reciprocal rank 
+# [2] Heuristic Evaluation : Hand-designed ( cheap comp. ) features per question,cand. pair
+# [3] Supervised Evaluator : Small classifier trained on TRAIN question ( gold-title label ) 
+#   ^^^... Scores each candidate - top@k predicted (relevance) go to reader
+
+
+
+### Dev Note : Include bm25_ids(questions, k) 
+
+import json
+import os 
+import re  # RegEx
+from collections import defaultdict
+
+import numpy as np 
+
+SEED = 142 # For consistency
+RRF_C = 60
+
+
+# Test
+STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "or", "is", "was", "are", "were", "by",
+        "with", "as", "that", "which", "who", "what", "when", "where", "how", "did", "does", "do", "from",
+        "his", "her", "its", "their", "he", "she", "it", "this", "these", "those", "be", "been", "has", "have",
+        "had", "both", "also", "than", "then", "name", "known", "born"}
+
+FEATURE_NAMES = [
+    "rrf", "log_dense_rank", "log_bm25_rank", "dense_score", "bm25_score_norm", "log_pool_pos",   # retrieval
+    "title_in_question", "title_token_overlap", "question_coverage", "log_text_len",               # lexical
+    "mentioned_by_top", "mentions_top",                                                            # bridge
+]
+FEATURE_GROUPS = {
+    "retrieval": ["rrf", "log_dense_rank", "log_bm25_rank", "dense_score", "bm25_score_norm", "log_pool_pos"],
+    "lexical": ["title_in_question", "title_token_overlap", "question_coverage", "log_text_len"],
+    "bridge": ["mentioned_by_top", "mentions_top"],
+}
+
+
+# tokenise string
+def toks(s):
+    return re.findall(r"[a-z0-9]+", s.lower())
+
+# Filter
+def clean_title(t):
+    return re.sub(r"\s*\(.*?\)\s*", " ", t).strip().lower()
+
+def rrf_fuse(rank_lists, k, c=RRF_C):
+    scores = defaultdict(float)
+
+    for ranks in rank_lists:
+        for r, doc_id in enumerate(ranks):
+            scores[doc_id] += 1.0 / (c + r + 1)
+
+    return [d for d, _ in sorted(scores.items(), key=lambda x: -x[1])[:k]]
+
+def column_indices(groups):
+
+    names = [n for g in groups for n in FEATURE_GROUPS[g]]
+
+
+    return [FEATURE_NAMES.index(n) for n in names]
+
+def to_reader_row(example, docs):
+    return {"id" : example["id"], "question" : example["question"],
+            "paragraphs" : [{"title" : d["title"], "sentences" : d["sentences"]} for d in docs]}
+
+
+def parse_reply(reply):
+    try:
+        return str(json.loads(reply).get("answer", "")).strip()
+    except Exception:
+        m = re.search(r'"answer"\s*:\s*"(.*?)"', reply)
+        return m.group(1) if m else ""
+
+
+def make_split(n_train, holdout_size=750, ranker_train_size=150000, seed=SEED):
+    perm = np.random.default_rng(seed).permutation(n_train)
+
+    holdout = sorted(perm[:holdout_size].tolist())
+    ranker_train = sorted(perm[holdout_size:holdout_size + ranker_train_size].tolist())
+
+    return holdout, ranker_train
+
+## WIP ( CLASS HESRetrieve to be done )
+
+
+
+
+
+
+def main():
+    pass
 
 
 if __name__ == "__main__":
-    pass
+    main()
