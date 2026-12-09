@@ -346,6 +346,17 @@ class RagPipeline:
 
             self.save_bm25()
 
+    def dense_ids(self,  questions, k):
+        query = encoder.encode(list(questions), batch_size = 128, convert_to_numpy=True,
+                               normalize_embeddings=True, show_progress_bar=False).astype("float32")
+        scores, ids = self.index.search(q,k)
+
+        return ids, scores
+
+    def bm25_ids(self, questions, k):
+        query_target = bm25s.tokenize(list(questions), stopwords="en", show_progress=True)
+        ids,scores= self.bm25.retrieve(query_target, k=k, show_progress=False)
+        return ids, scores
 
     """
     def train(self):
