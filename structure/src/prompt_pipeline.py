@@ -66,6 +66,11 @@ class PromptPipeline:
             self.create_prompt(question, supporting_facts, template)
         )
 
+        # special answer indicator for cot prompts
+        final_answer_marker = "Final answer:"
+        if final_answer_marker in response:
+            response = response.rsplit(final_answer_marker, 1)[-1]
+
         return response
 
     def run(self, dataset_split: Literal['train', 'validation'], limit=10):
