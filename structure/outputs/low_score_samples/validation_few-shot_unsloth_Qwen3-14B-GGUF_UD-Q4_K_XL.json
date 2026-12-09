@@ -23,7 +23,7 @@
       },
       "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
       "actual_answer": "no",
-      "predicted_answer": "Insufficient Information",
+      "predicted_answer": "Yes",
       "f1_score": 0
     },
     {
@@ -38,17 +38,6 @@
       "f1_score": 0
     },
     {
-      "id": "5ae0d4c9554299603e418468",
-      "context": {
-        "Roger O. Egeberg": " His other roles included Assistant Secretary for Health and Scientific Affairs in the Department of Health, Education, and Welfare (now the United States Department of Health and Human Services) during the Nixon administration and Dean of the University of Southern California's medical school.",
-        "Richard Nixon": "Richard Milhous Nixon (January 9, 1913 – April 22, 1994) was the 37th President of the United States from 1969 until 1974, when he resigned from office, the only U.S. president to do so."
-      },
-      "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
-      "actual_answer": "1969 until 1974",
-      "predicted_answer": "1969–1974",
-      "f1_score": 0
-    },
-    {
       "id": "5ae6050f55429929b0807a5e",
       "context": {
         "A Rather Blustery Day": " It was written by Robert & Richard Sherman and sung by Jim Cummings as \"Pooh\".",
@@ -60,17 +49,6 @@
       "f1_score": 0
     },
     {
-      "id": "5ae0361155429925eb1afc2c",
-      "context": {
-        "L'Oiseau Blanc": " The aircraft was flown by French World War I aviation heroes, Charles Nungesser and François Coli.",
-        "Charles Nungesser": "Charles Eugène Jules Marie Nungesser, MC (15 March 1892 – presumably on or after 8 May 1927) was a French ace pilot and adventurer, best remembered as a rival of Charles Lindbergh."
-      },
-      "question": "Which  French ace pilot and adventurer fly L'Oiseau Blanc",
-      "actual_answer": "Charles Eugène",
-      "predicted_answer": "Charles Nungesser and François Coli",
-      "f1_score": 0.28571428571428575
-    },
-    {
       "id": "5a760ab65542994ccc918697",
       "context": {
         "Alfred Balk": "Alfred Balk (July 24, 1930 – November 25, 2010) was an American reporter, nonfiction author and magazine editor who wrote groundbreaking articles about housing segregation, the Nation of Islam, the environment and Illinois politics. During a career-long emphasis on media improvement, he served on the Twentieth Century Fund's task force that established a National News Council, consulted for several foundations, served as secretary of New York Governor Nelson Rockefeller's Committee on the Employment of Minority Groups in the News Media, and produced a film, \"That the People Shall Know: The Challenge of Journalism\", narrated by Walter Cronkite.",
@@ -79,6 +57,17 @@
       "question": "Alfred Balk served as the secretary of the Committee on the Employment of Minority Groups in the News Media under which United States Vice President?",
       "actual_answer": "Nelson Rockefeller",
       "predicted_answer": "Insufficient Information",
+      "f1_score": 0
+    },
+    {
+      "id": "5a7d54165542995f4f402256",
+      "context": {
+        "Yellowcraigs": "Yellowcraig, less commonly known as Broad Sands Bay, is a coastal area of forest, beach and grassland in East Lothian, south-east Scotland. Yellowcraig is partly within the Firth of Forth Site of Special Scientific Interest (SSSI). It is bordered to the north by the Firth of Forth, to the south by the village of Dirleton and Dirleton Castle, to the east by the North Berwick West Links golf course, and to the west by the Archerfield Estate and Links golf courses.",
+        "Dirleton Castle": "Dirleton Castle is a medieval fortress in the village of Dirleton, East Lothian, Scotland."
+      },
+      "question": "A medieval fortress in Dirleton, East Lothian, Scotland borders on the south side of what coastal area?",
+      "actual_answer": "Yellowcraig",
+      "predicted_answer": "Yellowcraigs",
       "f1_score": 0
     },
     {
@@ -93,13 +82,13 @@
       "f1_score": 0
     },
     {
-      "id": "5abbf698554299114383a0b5",
+      "id": "5a87c13f5542996e4f30890c",
       "context": {
-        "No. 2 Squadron RAAF": " It saw action as a bomber unit in the South West Pacific theatre of World War II and, equipped with English Electric Canberra jets, in the Malayan Emergency and the Vietnam War.",
-        "English Electric Canberra": "The English Electric Canberra is a British first-generation jet-powered medium bomber that was manufactured during the 1950s."
+        "Tosca (1956 film)": " It was made at Cinecittà in Rome.",
+        "Franco Corelli": " Dubbed the \"Prince of tenors\", Corelli possessed handsome features and a charismatic stage presence which endeared him to audiences."
       },
-      "question": "Which British first-generation jet-powered medium bomber was used in the South West Pacific theatre of World War II?",
-      "actual_answer": "English Electric Canberra",
+      "question": "In what city did the \"Prince of tenors\" star in a film based on an opera by Giacomo Puccini?",
+      "actual_answer": "Rome",
       "predicted_answer": "Insufficient Information",
       "f1_score": 0
     },
@@ -123,6 +112,17 @@
       "question": "Which Australian city founded in 1838 contains a boarding school opened by a Prime Minister of Australia and named after a school in London of the same name.",
       "actual_answer": "Marion, South Australia",
       "predicted_answer": "Adelaide",
+      "f1_score": 0
+    },
+    {
+      "id": "5adc53f75542996e6852530a",
+      "context": {
+        "Cypress": "Cypress is a conifer tree or shrub of northern temperate regions that belongs to the family Cupressaceae.",
+        "Ajuga": "Ajuga , also known as bugleweed, ground pine, carpet bugle, or just bugle, is a genus of 40 species annual and perennial herbaceous flowering plantsin the mint family Lamiaceae, with most species native to Europe, Asia, and Africa, but also two species in southeastern Australia."
+      },
+      "question": "Are both Cypress and Ajuga genera?",
+      "actual_answer": "no",
+      "predicted_answer": "Ajuga is a genus; Cypress is not explicitly identified as a genus in the context.",
       "f1_score": 0
     },
     {
