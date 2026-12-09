@@ -2,21 +2,30 @@ import argparse
 from typing import Literal
 import os, json
 from pathlib import Path
-from collections import defaultdict
+import random
+
 from .hotpot_loader import HotPotDataLoader
 from .llm_client import LLMClient, MODELS
-from .utils import f1_score
+from .utils import f1_score, get_supporting_facts
 
 file_dir = Path(__file__).resolve().parent
 OUTPUT_FOLDER = file_dir.parent / "outputs"
 PROMPTS_DIR = file_dir.parent / "prompts"
 LOW_SCORE_THRESHOLD = 0.5
+SEED = 42
 
 class PromptPipeline:
 
-    def __init__(self, llm_client: LLMClient):
+    def __init__(self, llm_client: LLMClient, examples: int = 3):
+        random.seed(SEED)
+
         self.data_loader = HotPotDataLoader()
         self.client: LLMClient = llm_client
+
+        train_set_length = len(self.data_loader.train_data)
+
+        # indicies of the examples to use for few-shot (from training set)
+        self.example_indicies = random.sample(range(0, train_set_length - 1), examples)
 
     @staticmethod
     def load_prompts(directory=PROMPTS_DIR):
@@ -25,15 +34,30 @@ class PromptPipeline:
             for path in sorted(directory.glob("*.txt"))
         }
 
-    def create_prompt(self, question, documents=None, template=None):
+    def create_prompt(self, question, documents=None, template: str =None):
 
         context = ""
         if documents:
             # ( query & passage ) 
-            context = "\n".join([f"{title} : {documents[title]}" for title in documents])
+            context = f'{documents}'
 
         if template is None:
             raise ValueError("A prompt template must be supplied")
+
+        if "{examples}" in template:
+
+            examples = ''
+            for ex_idx in self.example_indicies:
+                sample = self.data_loader.get_sample(ex_idx, 'train')
+
+                ex_context = get_supporting_facts(sample['supporting_facts'], sample['context'])
+                ex_question = sample['question']
+                ex_answer = sample['answer']
+
+                examples += f"Context: {ex_context}\nQuestion: {ex_question}\nAnswer: {ex_answer}\n---\n"
+
+            template = template.replace("{examples}", examples)
+        
         return template.replace("{context}", context).replace("{question}", question)
 
     def ask_model(self, question, supporting_facts, template):
@@ -64,16 +88,7 @@ class PromptPipeline:
                     split=dataset_split
                 )
 
-                processed_context = dict(zip(
-                    sample['context']['title'],
-                    sample['context']['sentences']
-                ))
-
-                support = sample['supporting_facts']
-
-                supporting_facts = defaultdict(str)
-                for title, sent_id in zip(support['title'], support['sent_id']):
-                    supporting_facts[title] += processed_context[title][sent_id]
+                supporting_facts = get_supporting_facts(sample['supporting_facts'], sample['context'])
                 
                 prediction = self.ask_model(
                     sample["question"], supporting_facts, template

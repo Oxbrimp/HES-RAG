@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 import re
 import string
 
@@ -13,6 +13,26 @@ def process_supporting_facts(titles, sentences):
             supporting_facts[title] += s
 
     return supporting_facts
+
+def get_supporting_facts(supporting_indices, context):
+    """
+    Return the actual sentences of supporting facts from the context,
+    using the `supporting_facts` indicies.
+    """
+
+    processed_context = dict(zip(
+        context['title'],
+        context['sentences']
+    ))
+
+    supporting_titles =  supporting_indices['title']
+    supporting_sent_id = supporting_indices['sent_id']
+
+    relevant_context = defaultdict(str)
+    for title, sent_id in zip(supporting_titles, supporting_sent_id):
+        relevant_context[title] += processed_context[title][sent_id]
+
+    return dict(relevant_context)
 
 # -------------------- Functions taken from hotpotqa/hotpot/hotpot_evaluate_v1.py repo --------------------
 def normalize_answer(s):

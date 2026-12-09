@@ -13,15 +13,12 @@ RULES:
 7. Keep answers as short as possible while remaining complete.
 8. Return ONLY the answer. No markdown or additional commentary.
 
+The examples below are context-question-answer demonstrations.
+Examples:
+{examples}
+
 The answer should generally be a name, date, location, number,
 short phrase or a single concise sentence.
-
-Examples:
-    Question: What is the capital of France?
-    Answer: Paris
-
-    Question: Who wrote Hamlet?
-    Answer: William Shakespeare
 
 Context : {context}
 Question : {question}
