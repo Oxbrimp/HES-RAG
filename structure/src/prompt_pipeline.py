@@ -66,12 +66,14 @@ class PromptPipeline:
             self.create_prompt(question, supporting_facts, template)
         )
 
+        model_response = response
+
         # special answer indicator for cot prompts
         final_answer_marker = "Final answer:"
         if final_answer_marker in response:
             response = response.rsplit(final_answer_marker, 1)[-1]
 
-        return response
+        return response.strip(), model_response
 
     def run(self, dataset_split: Literal['train', 'validation'], limit=10):
 
@@ -85,7 +87,7 @@ class PromptPipeline:
             print(f'Running prompt template: {prompt_name}')
             predictions = {}
             correct_answers = {}
-            low_score_samples = []
+            sample_results = []
 
             for i in range(sample_size):
                 sample = self.data_loader.get_sample(
@@ -95,22 +97,23 @@ class PromptPipeline:
 
                 supporting_facts = get_supporting_facts(sample['supporting_facts'], sample['context'])
                 
-                prediction = self.ask_model(
+                prediction, model_response = self.ask_model(
                     sample["question"], supporting_facts, template
                 )
                 predictions[sample["id"]] = prediction
                 correct_answers[sample["id"]] = sample['answer']
 
                 sample_f1 = f1_score(prediction, sample['answer'])[0]
-                if sample_f1 < LOW_SCORE_THRESHOLD:
-                    low_score_samples.append({
-                        "id": sample["id"],
-                        "context": dict(supporting_facts),
-                        "question": sample["question"],
-                        "actual_answer": sample["answer"],
-                        "predicted_answer": prediction,
-                        "f1_score": sample_f1,
-                    })
+                sample_results.append({
+                    "id": sample["id"],
+                    "context": dict(supporting_facts),
+                    "question": sample["question"],
+                    "actual_answer": sample["answer"],
+                    "predicted_answer": prediction,
+                    "model_response": model_response,
+                    "f1_score": sample_f1,
+                    "below_f1_threshold": sample_f1 < LOW_SCORE_THRESHOLD,
+                })
 
                 print(
                     f"[{i+1}/{sample_size}] "
@@ -126,24 +129,24 @@ class PromptPipeline:
             average_f1 = score / sample_size if sample_size else 0
             print(f'{prompt_name} average F1: {average_f1}')
 
-            low_score_folder = OUTPUT_FOLDER / "low_score_samples"
-            low_score_folder.mkdir(parents=True, exist_ok=True)
+            results_folder = OUTPUT_FOLDER / "prompt_results"
+            results_folder.mkdir(parents=True, exist_ok=True)
             model_slug = self.client.model.replace("/", "_").replace(":", "_")
-            output_path = low_score_folder / (
-                f"{dataset_split}_{prompt_name}_{model_slug}.json"
+            output_path = results_folder / (
+                f"{dataset_split}_{limit}_{prompt_name}_{model_slug}.json"
             )
             with output_path.open("w", encoding="utf-8") as output_file:
                 json.dump({
                     "prompt": prompt_name,
                     "model": self.client.model,
                     "dataset_split": dataset_split,
+                    "limit": limit,
                     "f1_threshold": LOW_SCORE_THRESHOLD,
-                    "samples": low_score_samples,
+                    "average_f1": average_f1,
+                    "sample_count": len(sample_results),
+                    "samples": sample_results,
                 }, output_file, indent=2, ensure_ascii=False)
-            print(
-                f'Saved {len(low_score_samples)} samples below F1 '
-                f'{LOW_SCORE_THRESHOLD} to {output_path}'
-            )
+            print(f'Saved {len(sample_results)} samples to {output_path}')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
