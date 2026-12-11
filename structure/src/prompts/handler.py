@@ -1,4 +1,5 @@
 import random
+import re
 from pathlib import Path
 
 from ..utils import get_supporting_facts
@@ -63,3 +64,38 @@ class PromptHandler:
             response = response.rsplit(final_answer_marker, 1)[-1]
 
         return response.strip(), model_response
+
+
+class SufficiencyPromptHandler:
+    """Builds a sufficiency prompt and parses its decision and retrieval query."""
+
+    def __init__(self, llm_client, template_path=None):
+        self.client = llm_client
+        self.template_path = template_path or PROMPTS_DIR / "sufficiency.txt"
+
+    def create_prompt(self, question, documents):
+        template = self.template_path.read_text(encoding="utf-8-sig").strip()
+        return template.replace("{context}", str(documents)).replace(
+            "{question}", question
+        )
+
+    @staticmethod
+    def parse_response(response):
+        decision_match = re.search(
+            r"(?im)^\s*Decision\s*:\s*(sufficient|insufficient)\s*$",
+            response,
+        )
+        query_match = re.search(r"(?im)^\s*Query\s*:\s*(.*)$", response)
+        if decision_match is None:
+            raise ValueError("Response did not contain a valid Decision line")
+
+        decision = decision_match.group(1).lower()
+        query = query_match.group(1).strip() if query_match else ""
+        if decision == "insufficient" and not query:
+            raise ValueError("An insufficient decision must include a retrieval query")
+        return decision, query
+
+    def ask_model(self, question, documents):
+        model_response = self.client.generate(self.create_prompt(question, documents))
+        decision, query = self.parse_response(model_response)
+        return decision, query, model_response

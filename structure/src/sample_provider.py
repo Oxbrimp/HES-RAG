@@ -1,5 +1,8 @@
 from .hotpot_loader import HotPotDataLoader
 from .utils import get_supporting_facts
+from itertools import islice
+
+from datasets import load_dataset
 
 
 class HotPotSampleProvider:
@@ -27,3 +30,20 @@ class HotPotSampleProvider:
             'validation': self.data_loader.validation_data,
         }[dataset_split]
         return min(len(split_data), limit)
+
+
+class HFSufficiencySampleProvider:
+    """Streams sufficiency examples from the public Hugging Face dataset."""
+
+    def __init__(self, dataset_id="JAMM032/hotpotqa-sufficiency"):
+        self.dataset_id = dataset_id
+
+    def get_samples(self, dataset_split, limit):
+        samples = load_dataset(
+            self.dataset_id, split=dataset_split, streaming=True
+        )
+        for sample in islice(samples, limit):
+            context = get_supporting_facts(
+                sample['supporting_facts'], sample['context']
+            )
+            yield sample, context
