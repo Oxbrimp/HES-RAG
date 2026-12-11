@@ -1,10 +1,10 @@
 import random
 from pathlib import Path
 
-from .utils import get_supporting_facts
+from ..utils import get_supporting_facts
 
 file_dir = Path(__file__).resolve().parent
-PROMPTS_DIR = file_dir.parent / "prompts"
+PROMPTS_DIR = file_dir / "templates"
 SEED = 42
 
 

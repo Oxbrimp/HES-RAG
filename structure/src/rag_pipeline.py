@@ -2,7 +2,7 @@
 from mistralai import Mistral
 import os 
 
-from hotpot_loader import HotPotDataLoader
+from .hotpot_loader import HotPotDataLoader
 
 import faiss
 import numpy as np 

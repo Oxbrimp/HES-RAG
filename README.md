@@ -1,29 +1,72 @@
-# Initial Structure - Branch 
-* Improving Multi-Hop Open QA using Hybrid Retreival & Supervised Fine-Tuning of LLMs
+# Multi-Hop Question Answering
 
-- RAG (Retrieval-Augmented Generation) is the starting baseline of comparison to the hybrid model. The Wikipedia Corpus provided by HotSpotQA is used.
+This repository contains a HotPotQA RAG baseline, prompt-template experiments,
+and a script for building a sufficiency-labelled HotPotQA dataset.
 
-- Investigation entails if combining hybrid document retrieval with domain-adapted LLM fine-tuning improves the reliability (and accuracy) of multi-hop question answering
+## Setup
 
+From the repository root, create and activate a virtual environment, then
+install the dependencies:
 
-**Calling Entry Point Main.py**
-* (ie): For a training loop using the pipeline, and a 'RAG' system
-```
-python3 main.py --training -p "rag"
-```
-
-**Entering Virtual Environment**
-```
-source env/bin/activate
-```
-alterantively for windows
-```
-env\Scripts\activate.bat
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
+On macOS or Linux:
 
-**Requirements**
-* Pyplot
-* Matplotlib
-* Spacy
-* PyTorch ( 3.0v ) 
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+The model client reads `MISTRAL_API_KEY`, `OPENRTR_API_KEY`, `GROQ_API_KEY`,
+and `LOCAL_API_KEY` when imported. At present, all four variables must be set
+even if you select only one model. For example, in PowerShell:
+
+```powershell
+$env:GROQ_API_KEY = "your-key"
+$env:MISTRAL_API_KEY = "your-key"
+$env:OPENRTR_API_KEY = "your-key"
+$env:LOCAL_API_KEY = "your-key"
+```
+
+Keep API keys out of source control.
+
+## Run prompt experiments
+
+Prompt code and text templates are grouped under `structure/src/prompts/`.
+From the repository root, run all prompt templates against HotPotQA:
+
+```bash
+python -m structure.src.prompts.pipeline --model groq --dataset validation --limit 10
+```
+
+`--model` accepts `mistral`, `openrouter`, `groq`, or `local`.
+`--dataset` accepts `train` or `validation`. Results are written to
+`structure/outputs/prompt_results/`.
+
+## Build the sufficiency dataset
+
+Download HotPotQA and generate the derived dataset locally:
+
+```bash
+python -m structure.src.build_sufficiency_dataset
+```
+
+The output is written to `structure/data/hotpotqa_sufficiency/` as Parquet
+train and validation splits.
+
+## Run the RAG example
+
+Build the retrieval corpus and index, then run the sample query:
+
+```bash
+python -m structure.src.rag_pipeline
+```
+
+This requires the RAG dependencies and `MISTRAL_API_KEY`. The current
+`Main.py` training/testing entry point is still a work in progress; use the
+module commands above for the implemented scripts.

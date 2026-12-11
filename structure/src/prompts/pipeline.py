@@ -1,9 +1,9 @@
 import argparse
 from typing import Literal
-from .llm_client import LLMClient, MODELS
-from .prompt_handler import PromptHandler
-from .prompt_evaluator import PromptEvaluator
-from .sample_provider import HotPotSampleProvider
+from ..llm_client import LLMClient, MODELS
+from ..sample_provider import HotPotSampleProvider
+from .handler import PromptHandler
+from .evaluator import PromptEvaluator
 
 class PromptPipeline:
 

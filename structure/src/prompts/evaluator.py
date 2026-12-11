@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-from .utils import f1_score
+from ..utils import f1_score
 
 LOW_SCORE_THRESHOLD = 0.5
-OUTPUT_FOLDER = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_FOLDER = Path(__file__).resolve().parents[2] / "outputs"
 
 
 class PromptEvaluator:
