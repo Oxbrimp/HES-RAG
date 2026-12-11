@@ -87,13 +87,36 @@ def make_split(n_train, holdout_size=750, ranker_train_size=150000, seed=SEED):
 
 ## WIP ( CLASS HESRetrieve to be done )
 
+class HESRetriever:
+    def __init__(self, rag, depth=50, pool=15, n_achors=3):
+        self.rag = rag
+        self.depth = depth 
+        self.pool = pool 
+        self.n_anchors = n_anchors
 
+        self._ct = {}  # Caching misc. 
+    
+    # Create dictionary for caching system
+    def _clean(self, doc_id):
+        if doc_id not in self._ct:
+            self._ct[doc_id] = clean_title(self.rag.document[doc_id]["title"])
+
+    # Candidate gen : BM25 + dense, RRF 
+    def candidates(self, question):
+        d_ids, d_sc = self.rag.dense_ids(questions, self.depth)
+        b_ids, b_sc = self.rag.bm25_ids(question, self.depth)
 
 
 
 
 def main():
-    pass
+    import joblib
+    from rag_pipeline import RagPipeline
+
+    rag = RagPipeline()
+    rag.initialise()
+
+    train = rag.data_loader.train_data
 
 
 if __name__ == "__main__":
