@@ -1,0 +1,14 @@
+# Versions used for training and evaluation on Kaggle (2 x Tesla T4, CUDA 13.0, Python 3.13).
+unsloth==2026.12.3
+unsloth_zoo==2026.12.2
+transformers==5.2.0
+tokenizers==0.22.2
+trl==0.22.2
+torchao==0.18.0
+
+datasets
+pandas
+
+# retrieval 
+faiss-cpu
+sentence-transformers
