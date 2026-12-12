@@ -48,18 +48,30 @@ class RagPipeline:
 
         self.corpus_texts = None
         self.bm25 = None 
+        self._client = None
 
         #self.corpus_texts = [f"{doc['title']} {doc['text']}" for doc in self.documents]
         #doc_ids, scores = self.bm25.retrieve(query_tokens, k=k)
 
 
+    @property 
+    def client(self):
+        if self._client is None:
+            api_key = os.getenv("MISTRAL_API_KEY")
 
+            if not api_key:
+                raise ValueError("MISTRAL_API_KEY Environment not defined")
+            self._client = Mistral(api_key=api_key)
+        return self._client
+
+        """
         api_key = os.getenv("MISTRAL_API_KEY")
 
         if not api_key:
             raise ValueError("MISTRAL_API_KEY Environment not Found")
         
         self.client = Mistral(api_key=api_key)
+        """
 
 
         
@@ -349,7 +361,7 @@ class RagPipeline:
     def dense_ids(self,  questions, k):
         query = encoder.encode(list(questions), batch_size = 128, convert_to_numpy=True,
                                normalize_embeddings=True, show_progress_bar=False).astype("float32")
-        scores, ids = self.index.search(q,k)
+        scores, ids = self.index.search(query,k)
 
         return ids, scores
 

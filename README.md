@@ -13,6 +13,17 @@
 python3 main.py --training -p "rag"
 ```
 
+
+**Before Running the hybrid / rag pipeline(s)**
+```
+export MISTRAL_API_KEY="[YOUR_KEY_ID_HERE_PLEASE]"
+```
+*Alternatively on Windows*
+```
+$env:MISTRAL_API_KEY = "[YOUR_KEY_ID_HERE_PLEASE]"
+```
+*Ensuring your in your virtual environment for both(!)*
+
 **Entering Virtual Environment**
 ```
 source env/bin/activate

@@ -11,4 +11,3 @@ sentence_transformers
 bm25s
 
 joblib
-pickle
