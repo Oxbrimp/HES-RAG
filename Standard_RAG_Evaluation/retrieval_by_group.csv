@@ -1,0 +1,16 @@
+method,group,value,mean,count
+bm25,type,bridge,0.2564,39
+bm25,type,comparison,0.7273,11
+dense,type,bridge,0.4103,39
+dense,type,comparison,0.9091,11
+hybrid,type,bridge,0.3846,39
+hybrid,type,comparison,0.9091,11
+bm25,level,easy,0.3636,11
+bm25,level,hard,0.2,10
+bm25,level,medium,0.4138,29
+dense,level,easy,0.6364,11
+dense,level,hard,0.4,10
+dense,level,medium,0.5172,29
+hybrid,level,easy,0.4545,11
+hybrid,level,hard,0.5,10
+hybrid,level,medium,0.5172,29

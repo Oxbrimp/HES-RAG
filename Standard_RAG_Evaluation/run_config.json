@@ -1,0 +1,28 @@
+{
+  "seed": 142,
+  "data": "heldout",
+  "n_questions": 50,
+  "corpus_size": 509315,
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    30,
+    50
+  ],
+  "rrf_c": 60,
+  "depth": 100,
+  "timing_seconds": {
+    "dense": 0.53,
+    "bm25": 0.61,
+    "fusion": 0.0
+  },
+  "failure_bucket_sizes": {
+    "bm25_only_wins": 2,
+    "hybrid_fails": 25,
+    "dense_only_wins": 10
+  }
+}

@@ -1,0 +1,644 @@
+{
+ "bm25_only_wins": {
+  "total": 2,
+  "examples": [
+   {
+    "id": "5a8f437d5542992414482a22",
+    "question": "Who produced the 1980's sitcom starring Janet Dibley?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Janet Dibley",
+     "The Two of Us (1986 TV series)"
+    ],
+    "hybrid_top": [
+     "Janet Dibley",
+     "The Vicar of Dibley",
+     "Elaine Cassidy (Doctors)",
+     "The Two of Us (1986 TV series)",
+     "Goodtime Girls"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ae643eb5542992ae0d162a8",
+    "question": "For which German multinational corporation, headquartered in Herzogenaurach, Bavaria, did Nima Nourizadeh direct advertisments?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Adidas",
+     "Nima Nourizadeh"
+    ],
+    "hybrid_top": [
+     "Adidas",
+     "Puma (brand)",
+     "1. FC Herzogenaurach",
+     "Nima Nourizadeh",
+     "ASV Herzogenaurach"
+    ],
+    "missing_in_hybrid": []
+   }
+  ]
+ },
+ "hybrid_fails": {
+  "total": 25,
+  "examples": [
+   {
+    "id": "5ab431e8554299753aec5a62",
+    "question": "Who created the web television series that featured the character General Brockhart?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Colm Feore",
+     "House of Cards (U.S. TV series)"
+    ],
+    "hybrid_top": [
+     "The Punisher (TV series)",
+     "Daredevil (TV series)",
+     "Jessica Jones (TV series)",
+     "Colm Feore",
+     "Web series"
+    ],
+    "missing_in_hybrid": [
+     "House of Cards (U.S. TV series)"
+    ]
+   },
+   {
+    "id": "5a8d302c5542994ba4e3dc1c",
+    "question": "The current holder the Estonian Footballer of the Year award was born in what year?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Estonian Footballer of the Year",
+     "Ragnar Klavan"
+    ],
+    "hybrid_top": [
+     "Estonian Footballer of the Year",
+     "PFA Players' Player of the Year",
+     "Urmas Hepner",
+     "FWA Footballer of the Year",
+     "Samuel Eto'o"
+    ],
+    "missing_in_hybrid": [
+     "Ragnar Klavan"
+    ]
+   },
+   {
+    "id": "5ae7ecd5554299540e5a56a0",
+    "question": "Xenon was a pinball machine released by the manufacturer based in what Nevada city?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Bally Technologies",
+     "Xenon (pinball)"
+    ],
+    "hybrid_top": [
+     "Xenon (pinball)",
+     "Flash Gordon (pinball)",
+     "Harley-Davidson (Sega/Stern pinball)",
+     "Bally Manufacturing",
+     "Xenon Entertainment"
+    ],
+    "missing_in_hybrid": [
+     "Bally Technologies"
+    ]
+   },
+   {
+    "id": "5a7d27e95542995ed0d1660b",
+    "question": "What team that represents the Georgia Institute of Technology played in first Champs Sports bowl?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "2004 Champs Sports Bowl",
+     "2004 Georgia Tech Yellow Jackets football team"
+    ],
+    "hybrid_top": [
+     "2004 Champs Sports Bowl",
+     "Georgia Tech Yellow Jackets football",
+     "1989 Georgia Tech Yellow Jackets football team",
+     "Georgia Tech Yellow Jackets",
+     "1953 Georgia Tech Yellow Jackets football team"
+    ],
+    "missing_in_hybrid": [
+     "2004 Georgia Tech Yellow Jackets football team"
+    ]
+   },
+   {
+    "id": "5ab2c3f055429916697740a7",
+    "question": "What English actor starred in the British based film company, Forward Films, Irish Monster Movie \"Grabbers\"? ",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Forward Films",
+     "Russell Tovey"
+    ],
+    "hybrid_top": [
+     "Forward Films",
+     "Jon Wright",
+     "The Monster Club",
+     "Guy Ritchie",
+     "Mindhorn"
+    ],
+    "missing_in_hybrid": [
+     "Russell Tovey"
+    ]
+   },
+   {
+    "id": "5a744cc855429974ef308bce",
+    "question": "Which German-born comedian played in the movie Bad Boys?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Martin Lawrence",
+     "Ungod"
+    ],
+    "hybrid_top": [
+     "Bad Boys (1995 film)",
+     "Bad Boys II",
+     "Martin Lawrence",
+     "Bad Boys (1983 film)",
+     "Bad Boys Blue"
+    ],
+    "missing_in_hybrid": [
+     "Ungod"
+    ]
+   },
+   {
+    "id": "5ac53a9d5542994611c8b44c",
+    "question": "A Thousand Winding Roads included a song that would later be recorded for which 1993 debut album?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "A Thousand Winding Roads",
+     "Shania Twain (album)"
+    ],
+    "hybrid_top": [
+     "A Thousand Winding Roads",
+     "Home (Joe Diffie song)",
+     "A Thousand Times a Day",
+     "Ten Thousand Angels (song)",
+     "If You Want Me To"
+    ],
+    "missing_in_hybrid": [
+     "Shania Twain (album)"
+    ]
+   },
+   {
+    "id": "5ae6b4f655429908198fa68d",
+    "question": "The Penn State Lady Lions basketball team represents Pennsylvania State University and plays its home games at which location, ESPN correspondent Lisa Salters is the shortest player in Lady Lions history at 5'-2\"?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Lisa Salters",
+     "Penn State Lady Lions basketball"
+    ],
+    "hybrid_top": [
+     "Penn State Lady Lions basketball",
+     "Penn State Nittany Lions",
+     "2015\u201316 Penn State Lady Lions basketball team",
+     "2014\u201315 Penn State Lady Lions basketball team",
+     "2013\u201314 Penn State Lady Lions basketball team"
+    ],
+    "missing_in_hybrid": [
+     "Lisa Salters"
+    ]
+   },
+   {
+    "id": "5ae744965542997b22f6a666",
+    "question": "Mohammad Mahmoud Ghali was the Professor of Linguistics and Islamic Studies at the college associated with which mosque?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Al-Azhar University",
+     "Mohammad Mahmoud Ghali"
+    ],
+    "hybrid_top": [
+     "Mohammad Mahmoud Ghali",
+     "Tariq Ramadan",
+     "McGill University Institute of Islamic Studies",
+     "Mahmood Ahmed Ghazi",
+     "Wesley Muhammad"
+    ],
+    "missing_in_hybrid": [
+     "Al-Azhar University"
+    ]
+   },
+   {
+    "id": "5a70f2da5542994082a3e423",
+    "question": "What State Library holds a collection of diaries by Robert Clark Morgan? ",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Robert Clark Morgan",
+     "State Library of New South Wales"
+    ],
+    "hybrid_top": [
+     "Robert Clark Morgan",
+     "State Library of Victoria",
+     "Robert E. Kennedy Library",
+     "Michigan State University Libraries",
+     "Frank Melville Jr. Memorial Library"
+    ],
+    "missing_in_hybrid": [
+     "State Library of New South Wales"
+    ]
+   },
+   {
+    "id": "5a7fb0c25542992e7d278d1d",
+    "question": "In what borough of Hertfordshire is the Garston Ladies FC located?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Bushey",
+     "Garston Ladies FC"
+    ],
+    "hybrid_top": [
+     "Garston Ladies FC",
+     "Garston, Hertfordshire",
+     "Garston Park",
+     "Garston (Hertfordshire) railway station",
+     "Crewe Alexandra L.F.C."
+    ],
+    "missing_in_hybrid": [
+     "Bushey"
+    ]
+   },
+   {
+    "id": "5abf98995542994516f454cd",
+    "question": "What competition was won in 2009 by the village in which St Bartholomew's Church, on the National Heritage List, is located?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Chipping, Lancashire",
+     "St Bartholomew's Church, Chipping"
+    ],
+    "hybrid_top": [
+     "St Bartholomew's Church, Church Minshull",
+     "St Bartholomew's Church, Richard's Castle",
+     "St Bartholomew's Church, Furtho",
+     "St Bartholomew's Church, Chipping",
+     "St Bartholomew's Church, Barbon"
+    ],
+    "missing_in_hybrid": [
+     "Chipping, Lancashire"
+    ]
+   },
+   {
+    "id": "5adcfd5c5542992c1e3a24e5",
+    "question": "The Invisibles were influenced by the post-punk band formed in what year?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "The Fall (band)",
+     "The Invisibles (band)"
+    ],
+    "hybrid_top": [
+     "The Invisibles (band)",
+     "The Outsiders (British band)",
+     "Bauhaus (band)",
+     "New Order (band)",
+     "Elastica"
+    ],
+    "missing_in_hybrid": [
+     "The Fall (band)"
+    ]
+   },
+   {
+    "id": "5a8f5dd05542992414482a7d",
+    "question": "Osbeorn Bulax's father governed on what king's behalf?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Osbeorn Bulax",
+     "Siward, Earl of Northumbria"
+    ],
+    "hybrid_top": [
+     "Osbeorn Bulax",
+     "Millus",
+     "Belus (Tyre)",
+     "\u00c6thelswith",
+     "\u00c6thelwulf"
+    ],
+    "missing_in_hybrid": [
+     "Siward, Earl of Northumbria"
+    ]
+   },
+   {
+    "id": "5ae30eaa55429928c42395d3",
+    "question": "Was White Sands a reason Samuel L. Jackson was made prominent in culture?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Samuel L. Jackson",
+     "White Sands (film)"
+    ],
+    "hybrid_top": [
+     "White Sands (film)",
+     "White Sands: Experiences from the Outside World",
+     "Samuel L. Jackson filmography",
+     "The Great White Hype",
+     "Samuel Jackson (lawyer)"
+    ],
+    "missing_in_hybrid": [
+     "Samuel L. Jackson"
+    ]
+   },
+   {
+    "id": "5a778c5d55429949eeb29ee9",
+    "question": "What actor honored with a bronze plaque at the Shakespeare Memorial Theatre at Stratford-upon-Avon and is, himself, subject of a play?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Ira Aldridge",
+     "Red Velvet (play)"
+    ],
+    "hybrid_top": [
+     "Ira Aldridge",
+     "Royal Shakespeare Theatre",
+     "Shakespeare Jubilee",
+     "Richard Shakespeare",
+     "Him (play)"
+    ],
+    "missing_in_hybrid": [
+     "Red Velvet (play)"
+    ]
+   },
+   {
+    "id": "5a8b5a7b55429971feec46f4",
+    "question": "What artist know for sculptures did Hans-Henning Korb study the class of, aside Hito Steyerl?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Hans-Henning Korb",
+     "Olafur Eliasson"
+    ],
+    "hybrid_top": [
+     "Hans-Henning Korb",
+     "Hito Steyerl",
+     "Hans Feibusch",
+     "Karl Brendel",
+     "Paul Klee"
+    ],
+    "missing_in_hybrid": [
+     "Olafur Eliasson"
+    ]
+   },
+   {
+    "id": "5a90c5b155429916514e756d",
+    "question": "Where does the 1994 Tampa Bay Buccaneers coach currently coach at?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "1994 Tampa Bay Buccaneers season",
+     "Sam Wyche"
+    ],
+    "hybrid_top": [
+     "Dirk Koetter",
+     "2012 Tampa Bay Buccaneers season",
+     "Todd Monken",
+     "Tony Dungy",
+     "2014 Tampa Bay Buccaneers season"
+    ],
+    "missing_in_hybrid": [
+     "1994 Tampa Bay Buccaneers season",
+     "Sam Wyche"
+    ]
+   },
+   {
+    "id": "5ae1255355429901ffe4adc3",
+    "question": "Liv Warfield, an American R&B singer-songwriter native to Peoria, IL, was featured on VH1 Soul as their first artist in what campaign, which shares the same name as a song from Canadian-American singer Alanis Morissette?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Liv Warfield",
+     "You Oughta Know"
+    ],
+    "hybrid_top": [
+     "Liv Warfield",
+     "Alanis Morissette",
+     "Uninvited (song)",
+     "Ironic (song)",
+     "Jagged Little Pill"
+    ],
+    "missing_in_hybrid": [
+     "You Oughta Know"
+    ]
+   },
+   {
+    "id": "5a7ba4a2554299294a54aa52",
+    "question": "Road trains are common on Highway 118 between what park and highway?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Nova Scotia Highway 118",
+     "Road train"
+    ],
+    "hybrid_top": [
+     "Ontario Highway 118",
+     "Nova Scotia Highway 118",
+     "Texas State Highway 118",
+     "Texas Park Road 3",
+     "Wisconsin Highway 118"
+    ],
+    "missing_in_hybrid": [
+     "Road train"
+    ]
+   }
+  ]
+ },
+ "dense_only_wins": {
+  "total": 10,
+  "examples": [
+   {
+    "id": "5a8e59105542995085b3740e",
+    "question": "Was Salford Quays regenerated before or after the opening of Harbour City tram stop?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Harbour City tram stop",
+     "Salford Quays"
+    ],
+    "hybrid_top": [
+     "Harbour City tram stop",
+     "Salford Quays tram stop",
+     "MediaCityUK tram stop",
+     "Salford Quays",
+     "Broadway tram stop"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a8d302c5542994ba4e3dc1c",
+    "question": "The current holder the Estonian Footballer of the Year award was born in what year?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Estonian Footballer of the Year",
+     "Ragnar Klavan"
+    ],
+    "hybrid_top": [
+     "Estonian Footballer of the Year",
+     "PFA Players' Player of the Year",
+     "Urmas Hepner",
+     "FWA Footballer of the Year",
+     "Samuel Eto'o"
+    ],
+    "missing_in_hybrid": [
+     "Ragnar Klavan"
+    ]
+   },
+   {
+    "id": "5adcf40555429947343537d7",
+    "question": "The Battle of Peterswalde, which occurred during the Third Silesian War, was a part of which larger European war?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Battle of Peterswalde",
+     "Third Silesian War"
+    ],
+    "hybrid_top": [
+     "Battle of Peterswalde",
+     "Silesian Wars",
+     "Third Silesian War",
+     "Battle of Hochkirch",
+     "Battle of Leuthen"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7f40055542992e7d278cbf",
+    "question": "Who is the founder of the company which published the game Boxlife?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Boxlife",
+     "Nintendo"
+    ],
+    "hybrid_top": [
+     "Boxlife",
+     "Chris Hecker",
+     "UWink",
+     "The 3DO Company",
+     "Steuart Walton"
+    ],
+    "missing_in_hybrid": [
+     "Nintendo"
+    ]
+   },
+   {
+    "id": "5ae744965542997b22f6a666",
+    "question": "Mohammad Mahmoud Ghali was the Professor of Linguistics and Islamic Studies at the college associated with which mosque?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Al-Azhar University",
+     "Mohammad Mahmoud Ghali"
+    ],
+    "hybrid_top": [
+     "Mohammad Mahmoud Ghali",
+     "Tariq Ramadan",
+     "McGill University Institute of Islamic Studies",
+     "Mahmood Ahmed Ghazi",
+     "Wesley Muhammad"
+    ],
+    "missing_in_hybrid": [
+     "Al-Azhar University"
+    ]
+   },
+   {
+    "id": "5ae225cb5542994d89d5b376",
+    "question": "What is the name of the lead role in the 1918 serial film that depicts the interception of the secret diplomatic communication issued from the German Foreign Office to Mexico?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "The Eagle's Eye",
+     "Zimmermann Telegram"
+    ],
+    "hybrid_top": [
+     "Zimmermann Telegram",
+     "The Eagle's Eye",
+     "The Great Secret (serial)",
+     "Ludwig Carl Moyzisch",
+     "Otto Kueck"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ae30eaa55429928c42395d3",
+    "question": "Was White Sands a reason Samuel L. Jackson was made prominent in culture?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Samuel L. Jackson",
+     "White Sands (film)"
+    ],
+    "hybrid_top": [
+     "White Sands (film)",
+     "White Sands: Experiences from the Outside World",
+     "Samuel L. Jackson filmography",
+     "The Great White Hype",
+     "Samuel Jackson (lawyer)"
+    ],
+    "missing_in_hybrid": [
+     "Samuel L. Jackson"
+    ]
+   },
+   {
+    "id": "5a8fab1b55429918e830d2a4",
+    "question": "B. Reeves Eason and Mark Freiburger, have which nationality?",
+    "type": "comparison",
+    "level": "easy",
+    "gold": [
+     "B. Reeves Eason",
+     "Mark Freiburger"
+    ],
+    "hybrid_top": [
+     "Mark Freiburger",
+     "B. Reeves Eason Jr.",
+     "B. Reeves Eason",
+     "Jimmy (2013 film)",
+     "Cordera Eason"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a85ad695542994c784ddb38",
+    "question": "What type of industry does Jeff Tremaine and Robert Mulligan have in common?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Jeff Tremaine",
+     "Robert Mulligan"
+    ],
+    "hybrid_top": [
+     "Jeff Tremaine",
+     "Robert Mulligan",
+     "Richard Mulligan",
+     "Hercules Mulligan",
+     "Jackass Presents: Bad Grandpa"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ae1255355429901ffe4adc3",
+    "question": "Liv Warfield, an American R&B singer-songwriter native to Peoria, IL, was featured on VH1 Soul as their first artist in what campaign, which shares the same name as a song from Canadian-American singer Alanis Morissette?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Liv Warfield",
+     "You Oughta Know"
+    ],
+    "hybrid_top": [
+     "Liv Warfield",
+     "Alanis Morissette",
+     "Uninvited (song)",
+     "Ironic (song)",
+     "Jagged Little Pill"
+    ],
+    "missing_in_hybrid": [
+     "You Oughta Know"
+    ]
+   }
+  ]
+ }
+}

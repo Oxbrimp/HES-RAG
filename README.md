@@ -34,6 +34,12 @@ env\Scripts\activate.bat
 ```
 
 
+**To Run Evaluations to obtain metrics**
+```
+python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --holdout 50 --out results_smoke
+```
+
+
 **Requirements**
 * Pyplot
 * Matplotlib

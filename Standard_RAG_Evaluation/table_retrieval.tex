@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & \multicolumn{2}{c}{@2} & \multicolumn{2}{c}{@5} & \multicolumn{2}{c}{@10} \\
+ & Any & Both & Any & Both & Any & Both \\
+\midrule
+Dense (BGE + FAISS) & 90.0 & 40.0 & 96.0 & 52.0 & 96.0 & 62.0 \\
+BM25 & 88.0 & 22.0 & 94.0 & 36.0 & 96.0 & 42.0 \\
+Hybrid (RRF) & 92.0 & 34.0 & 98.0 & 50.0 & 98.0 & 60.0 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out recall@$k$ (\%): at least one (Any) or both (Both) gold paragraphs in the top $k$.}
+\label{tab:retrieval}
+\end{table}

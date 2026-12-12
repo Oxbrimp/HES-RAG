@@ -5,3 +5,4 @@ env/
 
 documents.pkl
 data/
+__pycache__

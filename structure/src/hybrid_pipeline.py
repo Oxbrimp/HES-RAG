@@ -16,6 +16,9 @@ import os
 import re  # RegEx
 from collections import defaultdict
 
+from evaluation_baselines import SEED, make_split, clean_title, toks, rrf_fuse, hop_roles, normalize_answer, f1_score,clean_answer,normalise_Example, load_examples_file, guard_dev)
+
+
 import numpy as np 
 
 SEED = 142 # For consistency
@@ -39,14 +42,20 @@ FEATURE_GROUPS = {
     "bridge": ["mentioned_by_top", "mentions_top"],
 }
 
+# Beter variants made in EVALUATION_BASELINES.py
 
 # tokenise string
 def toks(s):
     return re.findall(r"[a-z0-9]+", s.lower())
 
+
+
+"""
 # Filter
 def clean_title(t):
     return re.sub(r"\s*\(.*?\)\s*", " ", t).strip().lower()
+
+
 
 def rrf_fuse(rank_lists, k, c=RRF_C):
     scores = defaultdict(float)
@@ -56,6 +65,7 @@ def rrf_fuse(rank_lists, k, c=RRF_C):
             scores[doc_id] += 1.0 / (c + r + 1)
 
     return [d for d, _ in sorted(scores.items(), key=lambda x: -x[1])[:k]]
+"""
 
 def column_indices(groups):
 
@@ -88,7 +98,7 @@ def make_split(n_train, holdout_size=750, ranker_train_size=150000, seed=SEED):
 ## WIP ( CLASS HESRetrieve to be done )
 
 class HESRetriever:
-    def __init__(self, rag, depth=50, pool=15, n_achors=3):
+    def __init__(self, rag, depth=50, pool=15, n_anchors=3):
         self.rag = rag
         self.depth = depth 
         self.pool = pool 
@@ -99,12 +109,14 @@ class HESRetriever:
     # Create dictionary for caching system
     def _clean(self, doc_id):
         if doc_id not in self._ct:
-            self._ct[doc_id] = clean_title(self.rag.document[doc_id]["title"])
+            self._ct[doc_id] = clean_title(self.rag.documents[doc_id]["title"])
+
+        return self._ct[doc_id]
 
     # Candidate gen : BM25 + dense, RRF 
-    def candidates(self, question):
+    def candidates(self, questions):
         d_ids, d_sc = self.rag.dense_ids(questions, self.depth)
-        b_ids, b_sc = self.rag.bm25_ids(question, self.depth)
+        b_ids, b_sc = self.rag.bm25_ids(questions, self.depth)
 
 
 

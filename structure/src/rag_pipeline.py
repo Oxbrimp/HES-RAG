@@ -21,6 +21,10 @@ device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is
 print("Currently Running on Device %s" % device)
 
 
+from evaluation_baselines import SEED, make_split, clean_title, rrf_fuse, hop_roles, normalize_answer, f1_score,clean_answer,normalise_example, load_examples_file, guard_dev
+
+
+
 encoder = SentenceTransformer("BAAI/bge-small-en-v1.5", device=device) # small (english) model
 
 # For the purposes of speeding up embedding creation
