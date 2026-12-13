@@ -1,0 +1,36 @@
+{
+  "seed": 142,
+  "data": "heldout",
+  "holdout": 1000,
+  "ranker_train": 20000,
+  "n_questions": 1000,
+  "corpus_size": 509315,
+  "pool": 15,
+  "depth": 100,
+  "top": 50,
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30,
+    50
+  ],
+  "features": [
+    "rrf",
+    "log_dense_rank",
+    "log_bm25_rank",
+    "dense_score",
+    "bm25_score_norm",
+    "log_pool_pos",
+    "title_in_question",
+    "title_token_overlap",
+    "question_coverage",
+    "log_text_len",
+    "mentioned_by_top",
+    "mentions_top"
+  ]
+}

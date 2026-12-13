@@ -35,9 +35,17 @@ env\Scripts\activate.bat
 
 
 **To Run Evaluations to obtain metrics**
+* For the standard RAG pipeline
 ```
-python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --holdout 50 --out results_smoke
+python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --out standard_rag_evaluation
 ```
+* For the HES-RAG (modified) pipeline
+```
+python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out hes_rag_evaluation
+```
+
+**Structure / Directory Notes**
+* structure/src/supervised_agent : Contains the fine-tuned (supervised) LLM model 
 
 
 **Requirements**

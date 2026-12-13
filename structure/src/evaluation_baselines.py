@@ -1,22 +1,3 @@
-"""
-evaluation_baselines.py : the ONE central place for evaluation metrics. Self-contained (no other project files needed
-except your RAG script for retrieval mode).
-
-MODE 1, retrieval evaluation (dense vs BM25 vs hybrid RRF): recall tables, figures, case studies.
-    python evaluation_baselines.py --rag-module rag_pipeline --holdout 1000 --out results
-    python evaluation_baselines.py --rag-module .\\structure\\src\\rag_pipeline.py --holdout 50 --out results_smoke
-    python evaluation_baselines.py --data file --data-file my_questions.json --out results_custom
-    python evaluation_baselines.py --data dev --confirm-final --out results_dev     # final frozen run only (logged)
-    add --e2e 200 for end-to-end EM/F1 with the Mistral reader (API calls!)
-
-MODE 2, answer scoring for ANY prediction files (Mistral, prompted/CoT, fine-tuned Qwen, HES variants):
-    python evaluation_baselines.py --predictions preds_a.json preds_b.json --names mistral qwen --out results_answers
-    (same --data heldout|dev|file options choose the gold questions; no RAG or API needed)
-    Prediction files: {id: answer}, {"answer": {id: answer}, "sp": {...}}, {id: {"answer": ...}}, raw JSON replies, or JSONL.
-
-Protocol: held-out = slice of TRAIN (seed 142). Gold titles are used only to MEASURE recall / label analysis groups,
-never for retrieval. Dev needs --confirm-final and every use is logged to DEV_USAGE_LOG.txt.
-"""
 import argparse
 import importlib
 import json
@@ -187,7 +168,7 @@ def guard_dev(confirmed, what, log_path="DEV_USAGE_LOG.txt"):
 
 
 def retrieve_rankings(rag, questions, depth=DEPTH, max_k=max(KS), batch=500):
-    """Returns {method: [ranked doc-id lists]} and timing in seconds."""
+    #Returns {method: [ranked doc-id lists]} and timing in seconds
     out = {m: [] for m in METHODS}
     timing = defaultdict(float)
    

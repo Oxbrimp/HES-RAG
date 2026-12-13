@@ -1,2 +1,2 @@
 both retrievers,dense only,BM25 only,neither,n,hybrid_both_recall,oracle_union_both_recall
-16,10,2,22,50,0.5,0.56
+299,215,77,409,1000,0.536,0.591
