@@ -17,7 +17,7 @@ class PromptEvaluator:
         sample_f1 = self.score(prediction, sample['answer'])
         return {
             "id": sample["id"],
-            "context": dict(supporting_facts),
+            "context": supporting_facts,
             "question": sample["question"],
             "actual_answer": sample["answer"],
             "predicted_answer": prediction,

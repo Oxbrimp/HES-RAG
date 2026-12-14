@@ -1,6 +1,8 @@
 from .hotpot_loader import HotPotDataLoader
 from .utils import get_supporting_facts
 from itertools import islice
+import json
+from pathlib import Path
 
 from datasets import load_dataset
 
@@ -47,3 +49,56 @@ class HFSufficiencySampleProvider:
                 sample['supporting_facts'], sample['context']
             )
             yield sample, context
+
+
+class JsonlPromptSampleProvider:
+    """Reads report holdout questions with precomputed retrieved paragraphs."""
+
+    def __init__(self, input_file, context_key="hybrid_rrf", data_loader=None):
+        self.input_file = Path(input_file)
+        self.context_key = context_key
+        self.data_loader = data_loader or HotPotSampleProvider().data_loader
+        self.samples = []
+        with self.input_file.open(encoding="utf-8") as source:
+            for line in source:
+                if line.strip():
+                    self.samples.append(json.loads(line))
+        self.sample_ids = {str(sample["id"]) for sample in self.samples}
+
+    def get_samples(self, dataset_split, limit):
+        for record in self.samples[:limit]:
+            sample = {
+                "id": str(record["id"]),
+                "question": record["question"],
+                "answer": record["answer"],
+                "supporting_facts": record.get("reference", {}).get(
+                    "supporting_facts", {"title": [], "sent_id": []}
+                ),
+            }
+            yield sample, record["retrieved_contexts"][self.context_key]
+
+    def get_sample_count(self, dataset_split, limit):
+        return min(len(self.samples), limit)
+
+
+class JsonlSufficiencySampleProvider:
+    """Reads locally generated sufficiency variants from JSONL."""
+
+    def __init__(self, input_file):
+        self.input_file = Path(input_file)
+        self.dataset_id = self.input_file.name
+
+    def get_samples(self, dataset_split, limit):
+        count = 0
+        with self.input_file.open(encoding="utf-8") as source:
+            for line in source:
+                if not line.strip():
+                    continue
+                sample = json.loads(line)
+                context = get_supporting_facts(
+                    sample["supporting_facts"], sample["context"]
+                )
+                yield sample, context
+                count += 1
+                if count >= limit:
+                    break

@@ -1,7 +1,7 @@
 import argparse
 from typing import Literal
 from ..llm_client import LLMClient, MODELS
-from ..sample_provider import HotPotSampleProvider
+from ..sample_provider import HotPotSampleProvider, JsonlPromptSampleProvider
 from .handler import PromptHandler
 from .evaluator import PromptEvaluator
 
@@ -12,11 +12,12 @@ class PromptPipeline:
         self.client: LLMClient = llm_client
         self.sample_provider = sample_provider or HotPotSampleProvider()
         self.prompt_handler = prompt_handler or PromptHandler(
-            llm_client, self.sample_provider.data_loader, examples
+            llm_client, self.sample_provider.data_loader, examples,
+            exclude_ids=getattr(self.sample_provider, "sample_ids", set()),
         )
         self.evaluator = evaluator or PromptEvaluator()
 
-    def run(self, dataset_split: Literal['train', 'validation'], limit=10):
+    def run(self, dataset_split: str, limit=10):
 
         sample_size = self.sample_provider.get_sample_count(dataset_split, limit)
 
@@ -69,7 +70,15 @@ if __name__ == '__main__':
                         help='choose the dataset (either train or validation)')  
     parser.add_argument('--limit', '-l', default=10, required=False, type=int,
                         help='number of samples to run')  
+    parser.add_argument('--input-file', help='JSONL with precomputed question contexts')
+    parser.add_argument('--context-key', choices=['hybrid_rrf', 'hes'], default='hybrid_rrf',
+                        help='retrieved context to use from --input-file')
     args = parser.parse_args()
     llm = LLMClient(**MODELS[args.model])
-    p = PromptPipeline(llm_client=llm)
-    p.run(args.dataset, args.limit)
+    provider = (
+        JsonlPromptSampleProvider(args.input_file, args.context_key)
+        if args.input_file else HotPotSampleProvider()
+    )
+    p = PromptPipeline(llm_client=llm, sample_provider=provider)
+    split_name = 'report_holdout_seed142' if args.input_file else args.dataset
+    p.run(split_name, args.limit)

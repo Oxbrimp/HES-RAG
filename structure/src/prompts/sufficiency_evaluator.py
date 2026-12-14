@@ -29,11 +29,12 @@ class SufficiencyEvaluator:
             f"{dataset_split}_{limit}_{model_name}.json"
         )
 
-    def save_results(self, output_path, dataset_split, limit, model, accuracy, samples):
+    def save_results(self, output_path, dataset_split, limit, model, accuracy, samples,
+                     dataset="JAMM032/hotpotqa-sufficiency"):
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with output_path.open("w", encoding="utf-8") as output_file:
             json.dump({
-                "dataset": "JAMM032/hotpotqa-sufficiency",
+                "dataset": dataset,
                 "dataset_split": dataset_split,
                 "limit": limit,
                 "model": model,

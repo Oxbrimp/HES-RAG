@@ -1,0 +1,32 @@
+{
+  "source_dataset": "hotpotqa/hotpot_qa (distractor)",
+  "source_split": "train",
+  "source_sample_count": 1000,
+  "holdout_seed": 142,
+  "sample_ids_file": "../hes_rag_evaluation/holdout_ids.json",
+  "prompt_contexts": {
+    "hybrid_rrf": "Top five from hes_rag_evaluation/retrieved_hybrid_pool_order.json, which matches the report HES evaluation baseline.",
+    "hes": "Top five from hes_rag_evaluation/retrieved_hes.json."
+  },
+  "sufficiency_variants": {
+    "procedure": "Existing make_variants builder applied to the same 1,000 source questions.",
+    "counts": {
+      "all_gold": 998,
+      "some_gold": 998,
+      "no_gold": 998
+    },
+    "skipped_source_questions": 2
+  },
+  "files": {
+    "report_holdout_prompt_top5.jsonl": {
+      "rows": 1000,
+      "bytes": 5616704,
+      "sha256": "3813e48c46c4f92be89d4cdef948e4f218c432a3d28fbd7d1f9322b6e496f271"
+    },
+    "report_holdout_sufficiency_variants.jsonl": {
+      "rows": 2994,
+      "bytes": 19668697,
+      "sha256": "d0cf8bfcdb752fe9ebda46e558f94584bbd656491630af954cda0953223b49f2"
+    }
+  }
+}

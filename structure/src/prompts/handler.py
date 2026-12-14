@@ -11,15 +11,17 @@ SEED = 42
 
 
 class PromptHandler:
-    def __init__(self, llm_client, data_loader, examples=3):
-        random.seed(SEED)
+    def __init__(self, llm_client, data_loader, examples=3, exclude_ids=None):
         self.client = llm_client
         self.data_loader = data_loader
-
-        train_set_length = len(self.data_loader.train_data)
-
-        # indicies of the examples to use for few-shot (from training set)
-        self.example_indicies = random.sample(range(0, train_set_length - 1), examples)
+        excluded = {str(qid) for qid in (exclude_ids or set())}
+        eligible = [
+            index for index, qid in enumerate(self.data_loader.train_data["id"])
+            if str(qid) not in excluded
+        ]
+        if examples > len(eligible):
+            raise ValueError("Not enough non-evaluation training examples for few-shot prompts")
+        self.example_indicies = random.Random(SEED).sample(eligible, examples)
 
     @staticmethod
     def load_prompts(directory=PROMPTS_DIR):
@@ -31,8 +33,17 @@ class PromptHandler:
     def create_prompt(self, question, documents=None, template: str = None):
         context = ""
         if documents:
-            # ( query & passage )
-            context = f'{documents}'
+            if isinstance(documents, list):
+                context = "\n".join(
+                    f"{document['title']}: {document['text']}"
+                    for document in documents
+                )
+            elif isinstance(documents, dict):
+                context = "\n".join(
+                    f"{title}: {text}" for title, text in documents.items()
+                )
+            else:
+                context = str(documents)
 
         if template is None:
             raise ValueError("A prompt template must be supplied")

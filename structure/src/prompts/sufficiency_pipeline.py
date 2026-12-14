@@ -2,8 +2,8 @@ import argparse
 from typing import Literal
 
 from ..llm_client import LLMClient, MODELS
-from ..sample_provider import HFSufficiencySampleProvider
-from .handler import SufficiencyPromptHandler
+from ..sample_provider import HFSufficiencySampleProvider, JsonlSufficiencySampleProvider
+from .handler import SufficiencyPromptHandler, TEMPLATES_DIR
 from .sufficiency_evaluator import SufficiencyEvaluator
 
 
@@ -14,6 +14,9 @@ class SufficiencyPipeline:
                  prompt_handler=None, evaluator=None, examples=3):
         self.client = llm_client
         self.sample_provider = sample_provider or HFSufficiencySampleProvider()
+        self.dataset_name = getattr(
+            self.sample_provider, "dataset_id", "JAMM032/hotpotqa-sufficiency"
+        )
         if prompt_handler is None:
             training_examples = (
                 list(self.sample_provider.get_samples("train", examples))
@@ -51,7 +54,7 @@ class SufficiencyPipeline:
         )
         self.evaluator.save_results(
             output_path, dataset_split, limit, self.client.model,
-            accuracy, sample_results
+            accuracy, sample_results, dataset=self.dataset_name
         )
         print(f'Saved {len(sample_results)} samples to {output_path}')
 
@@ -65,7 +68,19 @@ if __name__ == "__main__":
                         help='choose the dataset split to run')
     parser.add_argument('--limit', '-l', default=10, type=int,
                         help='number of sufficiency examples to run')
+    parser.add_argument('--input-file', help='JSONL with locally generated sufficiency variants')
     args = parser.parse_args()
 
     llm = LLMClient(**MODELS[args.model])
-    SufficiencyPipeline(llm).run(args.dataset, args.limit)
+    if args.input_file:
+        provider = JsonlSufficiencySampleProvider(args.input_file)
+        handler = SufficiencyPromptHandler(
+            llm, template_path=TEMPLATES_DIR / "sufficiency" / "sufficiency.txt",
+            examples=[],
+        )
+        pipeline = SufficiencyPipeline(
+            llm, sample_provider=provider, prompt_handler=handler
+        )
+        pipeline.run("report_holdout_seed142", args.limit)
+    else:
+        SufficiencyPipeline(llm).run(args.dataset, args.limit)

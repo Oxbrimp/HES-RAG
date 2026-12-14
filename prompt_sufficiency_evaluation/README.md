@@ -1,0 +1,25 @@
+# Report evaluation inputs
+
+The two JSONL files here contain evaluation inputs built from the same 1,000 HotPotQA training holdout questions (seed 142) used in the report's retrieval comparison.
+
+## Prompt + RAG
+
+Run the prompt templates on the report's Hybrid RRF top-five paragraphs:
+
+```powershell
+python -m structure.src.prompts.pipeline --model groq --input-file prompt_sufficiency_evaluation/report_holdout_prompt_top5.jsonl --context-key hybrid_rrf --limit 1000
+```
+
+Use `--context-key hes` to run the same questions and prompts with HES-RAG's top five. Each row contains `id`, `question`, `answer`, `retrieved_contexts`, and `reference`. The `answer` and `reference` fields are for scoring only; do not include them in model prompts. Few-shot demonstrations are drawn from training rows outside the 1,000 held-out IDs.
+
+## Sufficiency + RAG
+
+Run sufficiency classification on variants derived from the same source questions:
+
+```powershell
+python -m structure.src.prompts.sufficiency_pipeline --model groq --input-file prompt_sufficiency_evaluation/report_holdout_sufficiency_variants.jsonl --limit 2994
+```
+
+The variants comprise 998 all-gold, 998 some-gold, and 998 no-gold evidence cases. Two source questions with more than five gold supporting-fact pairs are skipped by the existing builder. For these local inputs, the runner uses the zero-shot sufficiency template to avoid using evaluation questions as demonstrations. `answer` is the sufficiency label; `original_answer` is the HotPotQA answer.
+
+Both commands save per-example results under `structure/outputs/`. The runner needs the selected model's API key; current model configuration also reads all four provider keys at import time.
