@@ -48,6 +48,12 @@ python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipel
 * structure/src/supervised_agent : Contains the fine-tuned (supervised) LLM model 
 
 
+**ABLATION RESULTS**
+* Ablation will be handled in hes_rag_evaluation/hes_diagram_generator.py
+* Within this directory there will be a functioned "generate_ablation_analysis"
+* **relevant ablation files** : hes_ablation_results.csv & hes_feature_contributions.csv
+
+
 **Requirements**
 * Pyplot
 * Matplotlib
