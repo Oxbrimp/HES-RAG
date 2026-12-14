@@ -5,7 +5,8 @@ from pathlib import Path
 from ..utils import get_supporting_facts
 
 file_dir = Path(__file__).resolve().parent
-PROMPTS_DIR = file_dir / "templates"
+TEMPLATES_DIR = file_dir / "templates"
+PROMPTS_DIR = TEMPLATES_DIR / "normal"
 SEED = 42
 
 
@@ -71,7 +72,7 @@ class SufficiencyPromptHandler:
 
     def __init__(self, llm_client, template_path=None):
         self.client = llm_client
-        self.template_path = template_path or PROMPTS_DIR / "sufficiency.txt"
+        self.template_path = template_path or TEMPLATES_DIR / "sufficiency" / "sufficiency.txt"
 
     def create_prompt(self, question, documents):
         template = self.template_path.read_text(encoding="utf-8-sig").strip()
