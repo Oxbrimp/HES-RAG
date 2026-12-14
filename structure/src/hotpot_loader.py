@@ -1,4 +1,35 @@
+
+
 from datasets import load_dataset
+
+
+# Retrieval corpus construction
+class CorpusBuilder:
+    def __init__(self):
+        self.documents = []
+
+    def build(self, dataset):
+        seen = set()
+
+        for sample in dataset:
+            titles = sample['context']['title']
+            sentences = sample['context']['sentences']
+
+            for title, sent_list in zip(titles, sentences):
+                paragraph = " ".join(sent_list)
+
+                key = (title, paragraph)
+                if key not in seen:
+                    seen.add(key)
+                    self.documents.append(
+                        {
+                            "title" : title,
+                            "text" : paragraph
+                        }
+                    )
+        
+        return self.documents
+
 
 class HotPotDataLoader:
     def __init__(self, dataset_reference="hotpotqa/hotpot_qa"):

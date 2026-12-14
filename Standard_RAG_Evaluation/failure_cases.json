@@ -1,0 +1,1170 @@
+{
+ "hybrid_fails": {
+  "total": 464,
+  "examples": [
+   {
+    "id": "5ac1d2ed55429964131be29d",
+    "question": "What is the name of the 3 Michelin Star Restaurant that is located in the second largest hotel in the United States?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Jo\u00ebl Robuchon (Las Vegas restaurant)",
+     "MGM Grand Las Vegas"
+    ],
+    "hybrid_top": [
+     "Picasso (restaurant)",
+     "Librije's Zusje (Amsterdam)",
+     "Maison Pic",
+     "MGM Grand Las Vegas",
+     "Le Cinq"
+    ],
+    "missing_in_hybrid": [
+     "Jo\u00ebl Robuchon (Las Vegas restaurant)"
+    ]
+   },
+   {
+    "id": "5ae345d65542992e3233c357",
+    "question": "Where in England does Maxime Teremoana \"Max\" Crocombe play football? ",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Max Crocombe",
+     "Salford City F.C."
+    ],
+    "hybrid_top": [
+     "Max Crocombe",
+     "Sunderland A.F.C. Ladies",
+     "Max Lowe",
+     "Huddersfield Town A.F.C.",
+     "F.C. United of Manchester"
+    ],
+    "missing_in_hybrid": [
+     "Salford City F.C."
+    ]
+   },
+   {
+    "id": "5a76eb9d55429972597f13f6",
+    "question": "The graduate medical school of which Spaulding Rehabilitation Hospital is a part is located in which neighborhood of which city?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Harvard Medical School",
+     "Ross Zafonte"
+    ],
+    "hybrid_top": [
+     "Spaulding Rehabilitation Hospital",
+     "Spaulding Rehabilitation Hospital Cape Cod",
+     "Harvard Medical School",
+     "NYU Langone Medical Center",
+     "UCSF School of Medicine"
+    ],
+    "missing_in_hybrid": [
+     "Ross Zafonte"
+    ]
+   },
+   {
+    "id": "5a77d35c5542997042120b4d",
+    "question": "What American actress born June 19, 1972, was is the film The In-Laws?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Robin Tunney",
+     "The In-Laws (2003 film)"
+    ],
+    "hybrid_top": [
+     "Diane Keaton",
+     "The In-Laws (2003 film)",
+     "Nita Mistry (actress)",
+     "Jennie Garth",
+     "The In-Laws (1979 film)"
+    ],
+    "missing_in_hybrid": [
+     "Robin Tunney"
+    ]
+   },
+   {
+    "id": "5adf34335542995ec70e8f8f",
+    "question": "The word Consigliere was popularized by a novel written by which author ?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Consigliere",
+     "The Godfather (novel)"
+    ],
+    "hybrid_top": [
+     "Consigliere",
+     "Gustave Flaubert",
+     "Coningsby (novel)",
+     "Proles",
+     "James Joyce"
+    ],
+    "missing_in_hybrid": [
+     "The Godfather (novel)"
+    ]
+   },
+   {
+    "id": "5a7f02c155429934daa2fc8e",
+    "question": "Who was the composer of the 2011 British-American 3D computer-animated fantasy romantic comedy family film loosely based on William Shakespeare's play \"Romeo and Juliet?\"",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Chris Bacon (composer)",
+     "Gnomeo &amp; Juliet"
+    ],
+    "hybrid_top": [
+     "Gnomeo &amp; Juliet",
+     "Romeo + Juliet",
+     "Romeo &amp; Juliet: Sealed with a Kiss",
+     "Gnomeo &amp; Juliet: Sherlock Gnomes",
+     "Romanoff and Juliet (film)"
+    ],
+    "missing_in_hybrid": [
+     "Chris Bacon (composer)"
+    ]
+   },
+   {
+    "id": "5a9064975542990a9849360e",
+    "question": "what types of jobs does Thomas Massie have",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Federal Reserve Transparency Act",
+     "Thomas Massie"
+    ],
+    "hybrid_top": [
+     "Thomas Massie",
+     "Samuel P. Massie",
+     "Edward Massey",
+     "Dignity of labour",
+     "Castles of Steel"
+    ],
+    "missing_in_hybrid": [
+     "Federal Reserve Transparency Act"
+    ]
+   },
+   {
+    "id": "5ac171df5542994d76dcce28",
+    "question": "Where are the headquarters of the company that Wegert spent most of its lifespan as a part of?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Kingfisher plc",
+     "Wegert"
+    ],
+    "hybrid_top": [
+     "Wegert",
+     "Vauxhall Motors",
+     "General Electric",
+     "Ted Wegert",
+     "Hewlett-Packard"
+    ],
+    "missing_in_hybrid": [
+     "Kingfisher plc"
+    ]
+   },
+   {
+    "id": "5add17c45542994ed6169c7c",
+    "question": "Mr. Snowman was released by a country music artist who used to be one-half of what country duo?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "John Michael Montgomery",
+     "Mr. Snowman"
+    ],
+    "hybrid_top": [
+     "Mr. Snowman",
+     "Kix Brooks",
+     "George Strait",
+     "Dan Seals discography",
+     "Randy Owen"
+    ],
+    "missing_in_hybrid": [
+     "John Michael Montgomery"
+    ]
+   },
+   {
+    "id": "5ab29ddc554299194fa93468",
+    "question": "Simon Finnigan was born in what county?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Simon Finnigan",
+     "Warrington"
+    ],
+    "hybrid_top": [
+     "Simon Finnigan",
+     "Simon Dennis (cricketer)",
+     "Rory Finnigan",
+     "Richard Madeley",
+     "Simon Willard (first generation)"
+    ],
+    "missing_in_hybrid": [
+     "Warrington"
+    ]
+   },
+   {
+    "id": "5a8de2a65542995085b37342",
+    "question": "To what fictional  alien race does the villain of the film Guardians of the Galaxy belong ?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Lee Pace",
+     "Ronan the Accuser"
+    ],
+    "hybrid_top": [
+     "Guardians of the Galaxy Vol. 2",
+     "Guardians of the Galaxy (film)",
+     "Guardians of the Galaxy (2008 team)",
+     "Gamora",
+     "List of Guardians of the Galaxy members"
+    ],
+    "missing_in_hybrid": [
+     "Lee Pace",
+     "Ronan the Accuser"
+    ]
+   },
+   {
+    "id": "5a8e67335542995085b3742c",
+    "question": "What was the nationality of the student of Jan Baudouin de Courtenay and member of the Kazan School? ",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Kazan school",
+     "Nikolai Trubetzkoy"
+    ],
+    "hybrid_top": [
+     "Kazan school",
+     "Jan Baudouin de Courtenay",
+     "Kazan Gymnasium",
+     "Portrait of Baudouin de Lannoy",
+     "Baldwin II, Latin Emperor"
+    ],
+    "missing_in_hybrid": [
+     "Nikolai Trubetzkoy"
+    ]
+   },
+   {
+    "id": "5a7e2ccd5542995ed0d166c0",
+    "question": "What river runs through the city where Henry Hall was born?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Henry Hall (cricketer, born 1810)",
+     "Sheffield"
+    ],
+    "hybrid_top": [
+     "Henry Hall (cricketer, born 1810)",
+     "Fort Henry (West Virginia)",
+     "Newry River",
+     "York",
+     "Shij\u014d Kawaramachi"
+    ],
+    "missing_in_hybrid": [
+     "Sheffield"
+    ]
+   },
+   {
+    "id": "5ae059a655429945ae959337",
+    "question": "What head of state position was held by Harry S Truman when he gave Harold E Wilson the Medal of Honor?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Harold E. Wilson",
+     "President of the United States"
+    ],
+    "hybrid_top": [
+     "Harold E. Wilson",
+     "Timeline of the presidency of Harry S. Truman",
+     "First inauguration of Harry S. Truman",
+     "Harry S. Truman Supreme Court candidates",
+     "Truman College"
+    ],
+    "missing_in_hybrid": [
+     "President of the United States"
+    ]
+   },
+   {
+    "id": "5ae6aa4d5542995703ce8b86",
+    "question": "The city where the Southeastern Shipbuilding Corporation is located was established in what year?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Savannah, Georgia",
+     "USNS Sgt. Jonah E. Kelley (T-APC-116)"
+    ],
+    "hybrid_top": [
+     "Southeastern Shipbuilding Corporation",
+     "New England Shipbuilding Corporation",
+     "Ingalls Shipbuilding",
+     "Merchant Shipbuilding Corporation",
+     "New York Shipbuilding Corporation"
+    ],
+    "missing_in_hybrid": [
+     "Savannah, Georgia",
+     "USNS Sgt. Jonah E. Kelley (T-APC-116)"
+    ]
+   },
+   {
+    "id": "5a7362245542991f29ee2dd2",
+    "question": "Which institution is women only: Texas Christian University or Wellesley College?",
+    "type": "comparison",
+    "level": "hard",
+    "gold": [
+     "Texas Christian University",
+     "Wellesley College"
+    ],
+    "hybrid_top": [
+     "Wellesley College",
+     "University of Mary Hardin\u2013Baylor",
+     "Lubbock Christian University",
+     "Texas Tech University",
+     "Texas Tech University"
+    ],
+    "missing_in_hybrid": [
+     "Texas Christian University"
+    ]
+   },
+   {
+    "id": "5ab4cae55542991779162d0a",
+    "question": "Jean Southern appeared as the lady who operates the trolley in a movie directed by who ?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Harry Potter and the Philosopher's Stone (film)",
+     "Jean Southern"
+    ],
+    "hybrid_top": [
+     "Jean Southern",
+     "Jean Rogers",
+     "The Southern Star (film)",
+     "Jean Gordon, Countess of Bothwell",
+     "The Trolley Song"
+    ],
+    "missing_in_hybrid": [
+     "Harry Potter and the Philosopher's Stone (film)"
+    ]
+   },
+   {
+    "id": "5ae4891455429970de88d99f",
+    "question": "When was New Zealand singer-songwriter who sang  \"Yellow Flicker Beat\" born ",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Lorde",
+     "Yellow Flicker Beat"
+    ],
+    "hybrid_top": [
+     "Yellow Flicker Beat",
+     "Andrew Fagan",
+     "Flicker (album)",
+     "New Zealand top 50 singles of 2015",
+     "Dinah Lee"
+    ],
+    "missing_in_hybrid": [
+     "Lorde"
+    ]
+   },
+   {
+    "id": "5ae666c15542996d980e7b54",
+    "question": "Who potrays the characther Jessica Hamby in in a series produced by Marvel Television?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Daredevil (TV series)",
+     "Deborah Ann Woll"
+    ],
+    "hybrid_top": [
+     "Jessica Jones (TV series)",
+     "Jessica Hamby",
+     "Jessica Jones (season 1)",
+     "Jessica Jones (season 2)",
+     "Inhumans (TV series)"
+    ],
+    "missing_in_hybrid": [
+     "Daredevil (TV series)",
+     "Deborah Ann Woll"
+    ]
+   },
+   {
+    "id": "5ae2dab655429928c4239501",
+    "question": "Who produces the Mexican telenovela that features \"Saturno\" as its main theme?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Caer en tentaci\u00f3n",
+     "Saturno (song)"
+    ],
+    "hybrid_top": [
+     "Saturno (song)",
+     "Olvidarte jam\u00e1s",
+     "El derecho de nacer (2001 telenovela)",
+     "Amor m\u00edo (Mexican telenovela)",
+     "D\u00eda de Suerte"
+    ],
+    "missing_in_hybrid": [
+     "Caer en tentaci\u00f3n"
+    ]
+   }
+  ]
+ },
+ "dense_only_wins": {
+  "total": 215,
+  "examples": [
+   {
+    "id": "5ae13eab5542990adbacf733",
+    "question": " Who was a judge on the Sky1 talent show \"Got to Dance\", and is currently a judge on the British talent show, \"Dance Dance Dance\"? ",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Ashley Banjo",
+     "Dance Dance Dance (UK TV series)"
+    ],
+    "hybrid_top": [
+     "Ashley Banjo",
+     "Dance Dance Dance (UK TV series)",
+     "Live to Dance",
+     "That Dog Can Dance",
+     "Let's Sing and Dance"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a78dbae55429970f5fffdb3",
+    "question": "Which rock band was formed in Arizona, Sleep Room or Jimmy Eat World?",
+    "type": "comparison",
+    "level": "easy",
+    "gold": [
+     "Jimmy Eat World",
+     "Sleep Room"
+    ],
+    "hybrid_top": [
+     "Jimmy Eat World",
+     "Jimmy Eat World (1994 album)",
+     "Bleed American",
+     "Jimmy Eat World (EP)",
+     "Pain (Jimmy Eat World song)"
+    ],
+    "missing_in_hybrid": [
+     "Sleep Room"
+    ]
+   },
+   {
+    "id": "5ae4f1d25542990ba0bbb1a6",
+    "question": "In between Azolla and Platycarya which one is native to eastern Asia in China, Korea, and Japan?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Azolla",
+     "Platycarya"
+    ],
+    "hybrid_top": [
+     "Platycarya",
+     "Azolla pinnata",
+     "Hydrangea",
+     "East Asia",
+     "Azolla filiculoides"
+    ],
+    "missing_in_hybrid": [
+     "Azolla"
+    ]
+   },
+   {
+    "id": "5ae133f255429920d5234313",
+    "question": "The Eternals are a fictional race of superhumans appearing in American comic books published by which organization, the original instigators of this process, the alien Celestials, intended the Eternals to be the defenders of Earth, which leads to the inevitability of war against their destructive counterparts, the Deviants?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Celestial (comics)",
+     "Eternals (comics)"
+    ],
+    "hybrid_top": [
+     "Eternals (comics)",
+     "Deviant (comics)",
+     "Inhumans",
+     "Celestial (comics)",
+     "Druig"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7e94015542993067513587",
+    "question": "Robert Brewer is a former American football player, He played quarterback for the University of Texas Longhorns during the 1981 and 1982 season, The University of Texas at Austin (UT, UT Austin, or Texas) is a public research university, and the flagship institution of which organization?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Robert Brewer (American football)",
+     "University of Texas at Austin"
+    ],
+    "hybrid_top": [
+     "University of Texas at Austin",
+     "University of Texas at Austin",
+     "Texas Longhorns football",
+     "Robert Brewer (American football)",
+     "University of Texas at Dallas"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7787ea5542995d8318119a",
+    "question": "Who died first, Cindy Baer or Ingmar Bergman?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Cindy Baer",
+     "Ingmar Bergman"
+    ],
+    "hybrid_top": [
+     "Ingmar Bergman Award",
+     "Cindy Baer",
+     "Ingrid von Rosen",
+     "Ingmar Bergman Makes a Movie",
+     "Ingmar Bergman"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a8d302c5542994ba4e3dc1c",
+    "question": "The current holder the Estonian Footballer of the Year award was born in what year?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Estonian Footballer of the Year",
+     "Ragnar Klavan"
+    ],
+    "hybrid_top": [
+     "Estonian Footballer of the Year",
+     "PFA Players' Player of the Year",
+     "Urmas Hepner",
+     "FWA Footballer of the Year",
+     "Samuel Eto'o"
+    ],
+    "missing_in_hybrid": [
+     "Ragnar Klavan"
+    ]
+   },
+   {
+    "id": "5a7e316d554299495941991c",
+    "question": "Which band split up first, Copeland or Elastica?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Copeland (band)",
+     "Elastica"
+    ],
+    "hybrid_top": [
+     "Elastica",
+     "Elastica (album)",
+     "Line Up (song)",
+     "Copeland (band)",
+     "Elastica 6 Track EP"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5adc1f865542994650320c83",
+    "question": "Roman Yakub won first price in a Choral Composition Competition at a liberal arts college founded by who?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Ithaca College",
+     "Roman Yakub"
+    ],
+    "hybrid_top": [
+     "Roman Yakub",
+     "Wabash College",
+     "College of Idaho",
+     "Liberal arts college",
+     "Macalester College"
+    ],
+    "missing_in_hybrid": [
+     "Ithaca College"
+    ]
+   },
+   {
+    "id": "5a79bec85542994f819ef087",
+    "question": "Which mountain is located within Nepalese Himalayas, Trivor or Manaslu?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Manaslu",
+     "Trivor"
+    ],
+    "hybrid_top": [
+     "Manaslu",
+     "Nemjung",
+     "Pangpoche",
+     "Trivor",
+     "Chamlang"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5abd09085542996e802b4697",
+    "question": "Chris DeStefano wrote the song \"Just Gettin' Started\" with which artist signed to Broken Bow Records?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Chris DeStefano",
+     "Jason Aldean"
+    ],
+    "hybrid_top": [
+     "Just Gettin' Started",
+     "Chris DeStefano",
+     "Old Boots, New Dirt",
+     "Broken Bow Records",
+     "Run It!"
+    ],
+    "missing_in_hybrid": [
+     "Jason Aldean"
+    ]
+   },
+   {
+    "id": "5a7133b65542994082a3e65f",
+    "question": "Which written work was published in Belgium, Femmes d\u2019Aujourd\u2019hui or Janus?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Femmes d\u2019Aujourd\u2019hui",
+     "Janus (science fiction magazine)"
+    ],
+    "hybrid_top": [
+     "Femmes d\u2019Aujourd\u2019hui",
+     "Janus (science fiction magazine)",
+     "Femmes d'aujourd'hui",
+     "Janus Directive",
+     "Janus Films"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ae059a655429945ae959337",
+    "question": "What head of state position was held by Harry S Truman when he gave Harold E Wilson the Medal of Honor?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Harold E. Wilson",
+     "President of the United States"
+    ],
+    "hybrid_top": [
+     "Harold E. Wilson",
+     "Timeline of the presidency of Harry S. Truman",
+     "First inauguration of Harry S. Truman",
+     "Harry S. Truman Supreme Court candidates",
+     "Truman College"
+    ],
+    "missing_in_hybrid": [
+     "President of the United States"
+    ]
+   },
+   {
+    "id": "5a83c571554299123d8c21b1",
+    "question": "NASA's Story is a documentary series by Dangerous Films for the BBC to commemorate 50 years since the formation of NASA, the show includes various interviews with astronauts and NASA personnel such as which American engineer and former astronaut, he was one of the first two humans to land on the Moon, and the second person to walk on it?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Buzz Aldrin",
+     "NASA's Story"
+    ],
+    "hybrid_top": [
+     "NASA's Story",
+     "David Scott",
+     "Fred Haise",
+     "Alan Bean",
+     "Buzz Aldrin"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7238f855429971e9dc9360",
+    "question": "What upcoming 3D animated comedy was also written by Jordan Roberts?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Ferdinand (film)",
+     "Jordan Roberts (writer)"
+    ],
+    "hybrid_top": [
+     "Jordan Roberts (writer)",
+     "Ferdinand (film)",
+     "Hotel Transylvania 3",
+     "Smallfoot (film)",
+     "Storks (film)"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ab298ca554299194fa93428",
+    "question": "In what year did the monarch Theresa may is \"collectively accountable\" to ascend to the throne?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Monarchy of the United Kingdom",
+     "Prime Minister of the United Kingdom"
+    ],
+    "hybrid_top": [
+     "Prime Minister of the United Kingdom",
+     "Politics of the United Kingdom",
+     "Prime Minister of Norway",
+     "Monarch",
+     "Home Office under Theresa May"
+    ],
+    "missing_in_hybrid": [
+     "Monarchy of the United Kingdom"
+    ]
+   },
+   {
+    "id": "5a86502e5542994775f6074c",
+    "question": "Metro Vocal Group is remembered for a music video covering a song made famous by which other Hong Kong-based rock band?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Beyond (band)",
+     "Metro Vocal Group"
+    ],
+    "hybrid_top": [
+     "Metro Vocal Group",
+     "Beyond (band)",
+     "My Pride",
+     "Tai Chi (band)",
+     "Twins (group)"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7f88a555429969796c1a9a",
+    "question": "Which university, Arizona State University and University of Maryland, College Park, had a fall enrollment of more than 37,000 students in 2010?",
+    "type": "comparison",
+    "level": "easy",
+    "gold": [
+     "Arizona State University",
+     "University of Maryland, College Park"
+    ],
+    "hybrid_top": [
+     "University of Maryland, College Park",
+     "University of Arizona",
+     "Bellevue College",
+     "Auburn University",
+     "Salisbury University"
+    ],
+    "missing_in_hybrid": [
+     "Arizona State University"
+    ]
+   },
+   {
+    "id": "5a77eb0655429967ab1052e6",
+    "question": "Who died first, Patrick White or Ogden Nash?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Ogden Nash",
+     "Patrick White"
+    ],
+    "hybrid_top": [
+     "Ogden Nash",
+     "Patrick White",
+     "Patrick Nash",
+     "Edward White (cricketer)",
+     "Patrick White Award"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5abea3be5542991f661061bb",
+    "question": "Which was performed first in history, Palestrina or Il matrimonio segreto?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Il matrimonio segreto",
+     "Palestrina (opera)"
+    ],
+    "hybrid_top": [
+     "Il matrimonio segreto",
+     "Domenico Cimarosa",
+     "Il segreto di Susanna",
+     "Palestrina (opera)",
+     "Palestrina - Prince of Music"
+    ],
+    "missing_in_hybrid": []
+   }
+  ]
+ },
+ "bm25_only_wins": {
+  "total": 77,
+  "examples": [
+   {
+    "id": "5a77111455429972597f1424",
+    "question": "Which Floyd County university does Linda C. Gugin teach Emeritus of Political Science?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Indiana University Southeast",
+     "Linda C. Gugin"
+    ],
+    "hybrid_top": [
+     "Linda C. Gugin",
+     "Floyd County School District",
+     "Floyd, Virginia",
+     "Rome, Georgia",
+     "Linda W. Hunter"
+    ],
+    "missing_in_hybrid": [
+     "Indiana University Southeast"
+    ]
+   },
+   {
+    "id": "5aba955a554299232ef4a347",
+    "question": "Are Alex Manoogian and Sako Shahinian both illustrators?",
+    "type": "comparison",
+    "level": "medium",
+    "gold": [
+     "Alex Manoogian",
+     "Sako Shahinian"
+    ],
+    "hybrid_top": [
+     "Sako Shahinian",
+     "Alex Manoogian",
+     "Haig P. Manoogian",
+     "Cool Gardens",
+     "Tarek Shahin"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ab84d3555429916710eb026",
+    "question": "Who did Anna Timiryova marry after Alexander Kolchak was executed?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Alexander Kolchak",
+     "Anna Timiryova"
+    ],
+    "hybrid_top": [
+     "Anna Timiryova",
+     "The Admiral (2008 film)",
+     "Alexander Kolchak",
+     "The Story of Anastasia",
+     "Anna Jagiellon"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7c9b6955429935c91b525d",
+    "question": "What annual football cup is known for its sponsorship by the German brewery that ranks number 2 among Germany's best selling beers?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Brandenburg Cup",
+     "Krombacher Brauerei"
+    ],
+    "hybrid_top": [
+     "Krombacher Brauerei",
+     "Lower Saxony Cup",
+     "Hamburg Cup",
+     "2. Bundesliga",
+     "Oettinger Brauerei"
+    ],
+    "missing_in_hybrid": [
+     "Brandenburg Cup"
+    ]
+   },
+   {
+    "id": "5a7a0e005542990198eaf05f",
+    "question": "What was the release date of the film that starred Amanda Bynes and Nita Mistry?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Nita Mistry (actress)",
+     "What a Girl Wants (film)"
+    ],
+    "hybrid_top": [
+     "Nita Mistry (actress)",
+     "Amanda Bynes",
+     "Sydney White",
+     "What a Girl Wants (film)",
+     "Love Wrecked"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a9064975542990a9849360e",
+    "question": "what types of jobs does Thomas Massie have",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Federal Reserve Transparency Act",
+     "Thomas Massie"
+    ],
+    "hybrid_top": [
+     "Thomas Massie",
+     "Samuel P. Massie",
+     "Edward Massey",
+     "Dignity of labour",
+     "Castles of Steel"
+    ],
+    "missing_in_hybrid": [
+     "Federal Reserve Transparency Act"
+    ]
+   },
+   {
+    "id": "5a7fb52b5542994857a767c9",
+    "question": "What role is the actor who played Don Flack best known for?",
+    "type": "bridge",
+    "level": "hard",
+    "gold": [
+     "Donald Flack, Jr.",
+     "Eddie Cahill"
+    ],
+    "hybrid_top": [
+     "Donald Flack, Jr.",
+     "Eddie Cahill",
+     "Don Terry",
+     "Don Galloway",
+     "Mark Goddard"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7d21635542995ed0d165fe",
+    "question": "The artist behind the \"You Don't Love Me (No, No, No)\" album had a career during which era?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Dawn Penn",
+     "You Don't Love Me (No, No, No)"
+    ],
+    "hybrid_top": [
+     "You Don't Love Me (No, No, No)",
+     "Don't Say You Love Me (Erasure song)",
+     "Dawn Penn",
+     "So You Don't Have to Love Me Anymore",
+     "No, No, No (Dawn Penn album)"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a78a8315542990784727716",
+    "question": "Who was had a reputation for tyrannical behavior and had a house put up on the market in 2008?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Dunnellen Hall",
+     "Leona Helmsley"
+    ],
+    "hybrid_top": [
+     "Countrywide Financial political loan scandal",
+     "Leona Helmsley",
+     "Joe the Plumber",
+     "Festo Kivengere",
+     "United States housing market correction"
+    ],
+    "missing_in_hybrid": [
+     "Dunnellen Hall"
+    ]
+   },
+   {
+    "id": "5ac10971554299012d1db689",
+    "question": "More than likely, what type of people were held captive for slave labor at the Ducros Plantation?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Ducros Plantation",
+     "Plantations in the American South"
+    ],
+    "hybrid_top": [
+     "Ducros Plantation",
+     "Joseph Pitts (author)",
+     "Children of the plantation",
+     "Mahommah Gardo Baquaqua",
+     "Slave narrative"
+    ],
+    "missing_in_hybrid": [
+     "Plantations in the American South"
+    ]
+   },
+   {
+    "id": "5a72a8fb5542992359bc3155",
+    "question": "What creature of American folklore is mentioned in Faron Young's first number one song?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Live Fast, Love Hard, Die Young",
+     "Wampus cat"
+    ],
+    "hybrid_top": [
+     "Live Fast, Love Hard, Die Young",
+     "Faron Young",
+     "Behemoth",
+     "Bigfoot",
+     "Wampus cat"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a82080b55429926c1cdadf3",
+    "question": "Harry 'The Hunchback' Riccobene became a major figure in the gang war that followed the death of a mobster who had a preference for conciliation over what?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Angelo Bruno",
+     "Harry Riccobene"
+    ],
+    "hybrid_top": [
+     "Harry Riccobene",
+     "Vito Bonventre",
+     "Angelo Bruno",
+     "Frank Monte",
+     "Danny Greene"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a7e7ce25542997cc2c47550",
+    "question": "The loch where the Dorback Burn river originates is home to the ruins of what castle?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Dorback Burn, Findhorn",
+     "Lochindorb"
+    ],
+    "hybrid_top": [
+     "Dorback Burn, Findhorn",
+     "Loch Slin Castle",
+     "Lochindorb",
+     "Roxburgh Castle",
+     "Strome Castle"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ab96b365542996be20204d5",
+    "question": "Art\u016bras Javtokas's brother is how tall?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Art\u016bras Javtokas",
+     "Robertas Javtokas"
+    ],
+    "hybrid_top": [
+     "Art\u016bras Javtokas",
+     "Art\u016bras Gudaitis",
+     "Robertas Javtokas",
+     "Milo\u0161 \u0160akota",
+     "Tall Brothers"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ab99d35554299131ca4239e",
+    "question": "Who is the director of the documentary film titled, \"Cries from Syria\", and began his career as a teenager?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Cries from Syria",
+     "Evgeny Afineevsky"
+    ],
+    "hybrid_top": [
+     "Cries from Syria",
+     "Den Tolmor",
+     "Evgeny Afineevsky",
+     "Howard Barish",
+     "Michael Moore"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5ae3beae5542992e3233c46f",
+    "question": "William Gagan, is an American photojournalist from San Francisco, CA, he  continues to work as a photojournalist in Portland most recently for Willamette Week documenting which militant political movement of autonomous, self-styled anti-fascist groups?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Antifa (United States)",
+     "William Gagan"
+    ],
+    "hybrid_top": [
+     "Antifa (United States)",
+     "William Gagan",
+     "Anti-Flag",
+     "Militant Socialist Movement",
+     "43 Group"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a738d21554299623ed4abf2",
+    "question": "Which engineer born on May 16, 1899 helped develop the first truly successful V/STOL design of aircraft?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Harrier Jump Jet",
+     "Roy Chaplin"
+    ],
+    "hybrid_top": [
+     "Alphonse P\u00e9naud",
+     "Harrier Jump Jet",
+     "Louis Bl\u00e9riot",
+     "William Hawley Bowlus",
+     "Roy Chaplin"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a77ca3d55429949eeb29f63",
+    "question": "Who leaded the 2012 UNLV Rebels football team from their first first winning season since 2000? ",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "2012 UNLV Rebels football team",
+     "Bobby Hauck"
+    ],
+    "hybrid_top": [
+     "2012 UNLV Rebels football team",
+     "2013 UNLV Rebels football team",
+     "Bobby Hauck",
+     "2011\u201312 UNLV Runnin' Rebels basketball team",
+     "UNLV Rebels football statistical leaders"
+    ],
+    "missing_in_hybrid": []
+   },
+   {
+    "id": "5a80bff65542992bc0c4a812",
+    "question": "What is a compilation album of previously unreleased songs and alternate takes recorded 1969\u20131980 by American singer-songwriter, who was one of the most popular acoustic artists of the decade and one of its best-selling artists?",
+    "type": "bridge",
+    "level": "easy",
+    "gold": [
+     "Forever, John",
+     "John Denver"
+    ],
+    "hybrid_top": [
+     "Forever, John",
+     "Johnny Cash",
+     "George Strait",
+     "Johnny Cash",
+     "Jimi Hendrix discography"
+    ],
+    "missing_in_hybrid": [
+     "John Denver"
+    ]
+   },
+   {
+    "id": "5a7a6a5f55429941d65f262c",
+    "question": "What position was held by the uncle of Osbert fitzHervey from 1154-89?",
+    "type": "bridge",
+    "level": "medium",
+    "gold": [
+     "Osbert fitzHervey",
+     "Ranulf de Glanvill"
+    ],
+    "hybrid_top": [
+     "Osbert fitzHervey",
+     "William de Chesney",
+     "Geoffrey Plantagenet, Count of Anjou",
+     "Geoffrey Plantagenet, Count of Anjou",
+     "Frederick Hervey, 8th Marquess of Bristol"
+    ],
+    "missing_in_hybrid": [
+     "Ranulf de Glanvill"
+    ]
+   }
+  ]
+ }
+}

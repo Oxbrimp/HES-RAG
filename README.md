@@ -5,8 +5,7 @@ and a script for building a sufficiency-labelled HotPotQA dataset.
 
 ## Setup
 
-From the repository root, create and activate a virtual environment, then
-install the dependencies:
+**For Testing : Please use random seed 142 for reproducibility**
 
 ```powershell
 python -m venv .venv
@@ -14,72 +13,52 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-On macOS or Linux:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+**Before Running the hybrid / rag pipeline(s)**
+```
+export MISTRAL_API_KEY="[YOUR_KEY_ID_HERE_PLEASE]"
+```
+*Alternatively on Windows*
+```
+$env:MISTRAL_API_KEY = "[YOUR_KEY_ID_HERE_PLEASE]"
+```
+*Ensuring your in your virtual environment for both(!)*
+
+**Entering Virtual Environment**
+```
+source env/bin/activate
+```
+alterantively for windows
+```
+env\Scripts\activate.bat
 ```
 
 The model client reads `MISTRAL_API_KEY`, `OPENRTR_API_KEY`, `GROQ_API_KEY`,
 and `LOCAL_API_KEY` when imported. At present, all four variables must be set
 even if you select only one model. For example, in PowerShell:
 
-```powershell
-$env:GROQ_API_KEY = "your-key"
-$env:MISTRAL_API_KEY = "your-key"
-$env:OPENRTR_API_KEY = "your-key"
-$env:LOCAL_API_KEY = "your-key"
+**To Run Evaluations to obtain metrics**
+* For the standard RAG pipeline
+```
+python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --out standard_rag_evaluation
+```
+* For the HES-RAG (modified) pipeline
+```
+python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out hes_rag_evaluation
 ```
 
-Keep API keys out of source control.
+**Structure / Directory Notes**
+* structure/src/supervised_agent : Contains the fine-tuned (supervised) LLM model 
 
-## Run prompt experiments
 
-Prompt code and text templates are grouped under `structure/src/prompts/`.
-From the repository root, run all prompt templates against HotPotQA:
+**ABLATION RESULTS**
+* Ablation will be handled in hes_rag_evaluation/hes_diagram_generator.py
+* Within this directory there will be a functioned "generate_ablation_analysis"
+* **relevant ablation files** : hes_ablation_results.csv & hes_feature_contributions.csv
 
-```bash
-python -m structure.src.prompts.pipeline --model groq --dataset validation --limit 10
-```
 
-`--model` accepts `mistral`, `openrouter`, `groq`, or `local`.
-`--dataset` accepts `train` or `validation`. Results are written to
-`structure/outputs/prompt_results/`.
-
-## Build the sufficiency dataset
-
-Download HotPotQA and generate the derived dataset locally:
-
-```bash
-python -m structure.src.build_sufficiency_dataset
-```
-
-The output is written to `structure/data/hotpotqa_sufficiency/` as Parquet
-train and validation splits.
-
-## Run sufficiency classification
-
-This streams examples from the public `JAMM032/hotpotqa-sufficiency` dataset
-and asks the model whether the selected evidence is sufficient:
-
-```bash
-python -m structure.src.prompts.sufficiency_pipeline --model groq --dataset validation --limit 10
-```
-
-For insufficient examples, the model's follow-up query is saved in the results
-under `retrieval_query`; this command does not initialize or call RAG. Results
-are written to `structure/outputs/sufficiency_results/`.
-
-## Run the RAG example
-
-Build the retrieval corpus and index, then run the sample query:
-
-```bash
-python -m structure.src.rag_pipeline
-```
-
-This requires the RAG dependencies and `MISTRAL_API_KEY`. The current
-`Main.py` training/testing entry point is still a work in progress; use the
-module commands above for the implemented scripts.
+**Requirements**
+* Pyplot
+* Matplotlib
+* Spacy
+* PyTorch ( 3.0v ) 

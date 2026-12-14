@@ -6,8 +6,8 @@
 env/
 /env
 
-# python stuff
-__pycache__/
+documents.pkl
+data/
+__pycache__
 
-# Vscode settings
 .vscode/
