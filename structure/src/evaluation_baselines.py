@@ -28,7 +28,6 @@ RRF_C = 60
 HOLDOUT_SIZE = 1000
 
 def make_split(n_train, holdout_size=HOLDOUT_SIZE, seed=SEED):
-    """Held-out TRAIN indices (first `holdout_size` of a seeded permutation; smaller holdouts are subsets)."""
     return sorted(np.random.default_rng(seed).permutation(n_train)[:holdout_size].tolist())
 
 
@@ -45,8 +44,6 @@ def rrf_fuse(rank_lists, k, c=RRF_C):
 
 
 def hop_roles(example):
-    """ANALYSIS ONLY (reads gold titles). Bridge questions where exactly one gold title is named in the
-    question: that title is hop 1, the other is hop 2. Returns (hop1_title, hop2_title) or None."""
     if example.get("type") != "bridge":
         return None
     titles = list(dict.fromkeys(example["supporting_facts"]["title"]))
@@ -91,8 +88,6 @@ def clean_answer(text):
 
 
 def extract_answer(value):
-    """Accepts a bare answer string, a dict with 'answer', or a raw JSON reply such as the Qwen reader's
-    {"answer": ..., "supporting_facts": ...}. 'PROMPT_TOO_LONG' counts as no answer."""
     if value is None:
         return ""
     if isinstance(value, dict):
@@ -120,7 +115,6 @@ def bootstrap_ci(values, n_boot=1000, seed=SEED):
 
 
 def mcnemar_exact(a, b):
-    """Two-sided exact McNemar test on paired 0/1 outcomes. Returns (a_only, b_only, p)."""
     a, b = np.asarray(a), np.asarray(b)
     x, y = int(((a == 1) & (b == 0)).sum()), int(((a == 0) & (b == 1)).sum())
     n = x + y
@@ -131,8 +125,9 @@ def mcnemar_exact(a, b):
 
 
 def normalise_example(raw):
-    """Common shape for HF rows, original HotpotQA JSON records, or custom files."""
+
     sf = raw.get("supporting_facts", {"title": [], "sent_id": []})
+    
     if isinstance(sf, list):                               # <------ OG format [[title, sent_id], ...]
         sf = {"title": [t for t, _ in sf], "sent_id": [i for _, i in sf]}
     qid = raw.get("id", raw.get("_id"))
@@ -143,8 +138,7 @@ def normalise_example(raw):
 
 
 def load_examples_file(path):
-    """JSON list or JSONL of HotpotQA-style records. Needs id, question, answer; supporting_facts/type/level optional
-    (without supporting_facts, retrieval recall cannot be measured; answer scoring still works)."""
+
     text = open(path, encoding="utf-8").read()
     try:
         data = json.loads(text)
@@ -159,7 +153,6 @@ def load_examples_file(path):
 
 
 def guard_dev(confirmed, what, log_path="DEV_USAGE_LOG.txt"):
-    """Dev must be touched deliberately and transparently: requires --confirm-final and logs every use."""
     if not confirmed:
         raise SystemExit("Refusing to use the Dev set without --confirm-final. Dev is for the final, frozen run only.")
     with open(log_path, "a") as f:

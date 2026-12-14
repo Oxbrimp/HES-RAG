@@ -1,0 +1,5 @@
+method,Recall@2,Recall@5,Recall@10
+hybrid_rrf,33.2,53.5,64.1
+hes_ret,38.1,57.4,65.9
+hes_lex,42.3,58.9,66.0
+hes,51.6,64.7,67.9

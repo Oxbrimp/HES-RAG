@@ -148,6 +148,82 @@ def generate_hes_figures(metrics_path, output_dir):
 
 
 
+def generate_recall_table(metrics_path, output_dir):
+    """
+    Generate raw Recall@k results for the HES-RAG variants.
+
+    Uses existing evaluation metrics.
+    No retrieval or supervised training required.
+    """
+
+    metrics = pd.read_csv(metrics_path)
+
+    # -----------------------------------------------------
+    # Select the retrieval depths for comparison
+    # -----------------------------------------------------
+
+    ks = [2, 5, 10]
+
+    methods = [
+        "hybrid_rrf",
+        "hes_ret",
+        "hes_lex",
+        "hes"
+    ]
+
+    # -----------------------------------------------------
+    # Select Both-gold Recall@k
+    # -----------------------------------------------------
+
+    selected = metrics[
+        metrics["k"].isin(ks)
+        & metrics["method"].isin(methods)
+    ].copy()
+
+    # Convert recall into percentages.
+    selected["both_percent"] = selected["both"] * 100
+
+    # -----------------------------------------------------
+    # Organise Recall@k results into a table
+    # -----------------------------------------------------
+
+    recall_table = selected.pivot(
+        index="method",
+        columns="k",
+        values="both_percent"
+    )
+
+    # Preserve the original method ordering.
+    recall_table = recall_table.reindex(methods)
+
+    # Select the requested retrieval depths.
+    recall_table = recall_table[ks]
+
+    # Rename columns for readability.
+    recall_table.columns = [
+        "Recall@2",
+        "Recall@5",
+        "Recall@10"
+    ]
+
+    recall_table = recall_table.round(2)
+
+    # -----------------------------------------------------
+    # Save raw Recall@k results
+    # -----------------------------------------------------
+
+    recall_table.to_csv(
+        output_dir / "hes_recall_k_results.csv"
+    )
+
+    print("\nHES-RAG Recall@k Results:\n")
+
+    print(recall_table.to_string())
+
+    return recall_table
+
+
+
 
 ## ABLATION RESULTS
 def generate_ablation_analysis(metrics_path, output_dir):
@@ -289,12 +365,18 @@ if __name__ == "__main__":
 
     output_dir = Path("hes_rag_evaluation")
 
+
     generate_hes_figures(
         output_dir / "hes_metrics.csv",
         output_dir
     )
 
     generate_ablation_analysis(
+        output_dir / "hes_metrics.csv",
+        output_dir
+    )
+
+    generate_recall_table(
         output_dir / "hes_metrics.csv",
         output_dir
     )
