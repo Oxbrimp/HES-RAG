@@ -125,7 +125,7 @@ if __name__ == '__main__':
     parser.add_argument('--limit', '-l', default=10, required=False, type=int,
                         help='number of samples to run')  
     parser.add_argument('--input-file', help='JSONL with precomputed question contexts')
-    parser.add_argument('--context-key', choices=['hybrid_rrf', 'hes'], default='hybrid_rrf',
+    parser.add_argument('--context-key', choices=['hybrid_rrf', 'hes', 'gold'], default='hybrid_rrf',
                         help='retrieved context to use from --input-file')
     args = parser.parse_args()
     llm = LLMClient(**MODELS[args.model])

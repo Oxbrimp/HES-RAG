@@ -6,7 +6,8 @@
   "sample_ids_file": "../hes_rag_evaluation/holdout_ids.json",
   "prompt_contexts": {
     "hybrid_rrf": "Top five from hes_rag_evaluation/retrieved_hybrid_pool_order.json, which matches the report HES evaluation baseline.",
-    "hes": "Top five from hes_rag_evaluation/retrieved_hes.json."
+    "hes": "Top five from hes_rag_evaluation/retrieved_hes.json.",
+    "gold": "Full source paragraphs for each gold supporting title; oracle-evidence condition, not retrieved context."
   },
   "sufficiency_variants": {
     "procedure": "Existing make_variants builder applied to the same 1,000 source questions.",
@@ -20,8 +21,8 @@
   "files": {
     "report_holdout_prompt_top5.jsonl": {
       "rows": 1000,
-      "bytes": 5616704,
-      "sha256": "3813e48c46c4f92be89d4cdef948e4f218c432a3d28fbd7d1f9322b6e496f271"
+      "bytes": 6706858,
+      "sha256": "bbcef72743af06aa19834627d7bdd98c421e82ee18eec143317eb588d9ec250a"
     },
     "report_holdout_sufficiency_variants.jsonl": {
       "rows": 2994,
