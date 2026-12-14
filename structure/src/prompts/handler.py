@@ -1,5 +1,6 @@
 import random
 import re
+import time
 from pathlib import Path
 
 from ..utils import get_supporting_facts
@@ -30,7 +31,7 @@ class PromptHandler:
             for path in sorted(directory.glob("*.txt"))
         }
 
-    def create_prompt(self, question, documents=None, template: str = None):
+    def build_prompt_details(self, question, documents=None, template: str = None):
         context = ""
         if documents:
             if isinstance(documents, list):
@@ -48,6 +49,7 @@ class PromptHandler:
         if template is None:
             raise ValueError("A prompt template must be supplied")
 
+        few_shot_examples = []
         if "{examples}" in template:
             examples = ''
             for ex_idx in self.example_indicies:
@@ -56,17 +58,34 @@ class PromptHandler:
                 ex_context = get_supporting_facts(sample['supporting_facts'], sample['context'])
                 ex_question = sample['question']
                 ex_answer = sample['answer']
-
+                few_shot_examples.append({
+                    "id": str(sample["id"]),
+                    "context": ex_context,
+                    "question": ex_question,
+                    "answer": ex_answer,
+                })
                 examples += f"Context: {ex_context}\nQuestion: {ex_question}\nAnswer: {ex_answer}\n---\n"
 
             template = template.replace("{examples}", examples)
 
-        return template.replace("{context}", context).replace("{question}", question)
+        prompt = template.replace("{context}", context).replace("{question}", question)
+        return prompt, few_shot_examples
+
+    def create_prompt(self, question, documents=None, template: str = None):
+        prompt, _ = self.build_prompt_details(question, documents, template)
+        return prompt
 
     def ask_model(self, question, supporting_facts, template):
-        response = self.client.generate(
-            self.create_prompt(question, supporting_facts, template)
+        prompt, few_shot_examples = self.build_prompt_details(
+            question, supporting_facts, template
         )
+        start = time.perf_counter()
+        if hasattr(self.client, "generate_with_metadata"):
+            response, api_metadata = self.client.generate_with_metadata(prompt)
+        else:
+            response = self.client.generate(prompt)
+            api_metadata = {"metadata_available": False}
+        api_metadata["latency_seconds"] = round(time.perf_counter() - start, 6)
 
         model_response = response
 
@@ -75,7 +94,13 @@ class PromptHandler:
         if final_answer_marker in response:
             response = response.rsplit(final_answer_marker, 1)[-1]
 
-        return response.strip(), model_response
+        return {
+            "prediction": response.strip(),
+            "model_response": model_response,
+            "prompt_text": prompt,
+            "few_shot_examples": few_shot_examples,
+            "api_metadata": api_metadata,
+        }
 
 
 class SufficiencyPromptHandler:
