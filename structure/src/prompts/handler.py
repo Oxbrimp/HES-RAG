@@ -70,14 +70,38 @@ class PromptHandler:
 class SufficiencyPromptHandler:
     """Builds a sufficiency prompt and parses its decision and retrieval query."""
 
-    def __init__(self, llm_client, template_path=None):
+    def __init__(self, llm_client, template_path=None, examples=None):
         self.client = llm_client
-        self.template_path = template_path or TEMPLATES_DIR / "sufficiency" / "sufficiency.txt"
+        self.template_path = template_path or (
+            TEMPLATES_DIR / "sufficiency" / "few-shot.txt"
+        )
+        self.examples = examples or []
 
     def create_prompt(self, question, documents):
         template = self.template_path.read_text(encoding="utf-8-sig").strip()
-        return template.replace("{context}", str(documents)).replace(
-            "{question}", question
+        examples = "\n---\n".join(
+            self.format_example(sample, evidence)
+            for sample, evidence in self.examples
+        )
+        return (
+            template.replace("{examples}", examples)
+            .replace("{context}", str(documents))
+            .replace("{question}", question)
+        )
+
+    @staticmethod
+    def format_example(sample, evidence):
+        decision = sample["answer"]
+        query = (
+            f"Search for evidence that answers: {sample['question']}"
+            if decision == "insufficient"
+            else ""
+        )
+        return (
+            f"Question: {sample['question']}\n"
+            f"Evidence:\n{evidence}\n"
+            f"Decision: {decision}\n"
+            f"Query: {query}"
         )
 
     @staticmethod

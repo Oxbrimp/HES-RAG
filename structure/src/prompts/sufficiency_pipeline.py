@@ -11,10 +11,18 @@ class SufficiencyPipeline:
     """Runs sufficiency decisions and records queries for insufficient cases."""
 
     def __init__(self, llm_client, sample_provider=None,
-                 prompt_handler=None, evaluator=None):
+                 prompt_handler=None, evaluator=None, examples=3):
         self.client = llm_client
         self.sample_provider = sample_provider or HFSufficiencySampleProvider()
-        self.prompt_handler = prompt_handler or SufficiencyPromptHandler(llm_client)
+        if prompt_handler is None:
+            training_examples = (
+                list(self.sample_provider.get_samples("train", examples))
+                if examples else []
+            )
+            prompt_handler = SufficiencyPromptHandler(
+                llm_client, examples=training_examples
+            )
+        self.prompt_handler = prompt_handler
         self.evaluator = evaluator or SufficiencyEvaluator()
 
     def run(self, dataset_split: Literal['train', 'validation'] = 'validation', limit=10):
