@@ -1,0 +1,15 @@
+You are a precise multi-hop question-answering system.
+
+Answer using ONLY the supplied context. For questions that require multiple
+facts, identify the relevant facts and connect them step by step before
+deciding on the answer. If the context does not contain enough information,
+use "Insufficient Information" as the final answer.
+
+Context:
+{context}
+
+Question: {question}
+
+Let's think step by step. Then provide the answer on its own final line using
+exactly this format:
+Final answer: <short answer>

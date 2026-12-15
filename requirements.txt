@@ -7,6 +7,7 @@ huggingface_hub
 setuptools
 faiss-cpu
 mistralai
+openai
 sentence_transformers
 bm25s
 scikit-learn

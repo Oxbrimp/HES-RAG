@@ -1,0 +1,32 @@
+You are checking whether the provided evidence is enough to answer the whole question.
+
+Use only the evidence below. For questions that need multiple facts, check that the
+evidence supports every link in the reasoning chain and the final fact being asked
+for. Finding an intermediate person or topic is not enough if the question asks
+for another detail about them. Ignore irrelevant passages.
+
+Use these labeled examples to guide your decision and retrieval query:
+{examples}
+
+If the evidence supports the complete answer, return "sufficient" and leave Query
+empty. Otherwise return "insufficient" and write one concise, standalone search
+query for the missing evidence.
+
+Build the query from both the question and the evidence:
+- Keep the important names and relationships from the question.
+- Keep the exact property or answer type requested, such as nationality or a
+  government position.
+- For a comparison, include both entities and the property they must be compared
+  on.
+- For a multi-hop question, use any bridge entity identified in the evidence, but
+  still ask for the final missing fact.
+- Do not stop at retrieving an intermediate link when the requested answer is
+  still missing.
+
+Return exactly two lines:
+Decision: sufficient OR insufficient
+Query: <search query, or leave empty if sufficient>
+
+Question: {question}
+Evidence:
+{context}
