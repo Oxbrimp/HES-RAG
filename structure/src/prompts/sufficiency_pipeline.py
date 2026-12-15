@@ -14,9 +14,11 @@ class SufficiencyPipeline:
     """Runs sufficiency decisions and records queries for insufficient cases."""
 
     def __init__(self, llm_client, sample_provider=None,
-                 prompt_handler=None, evaluator=None, examples=3):
+                 prompt_handler=None, evaluator=None, examples=3,
+                 prompt_name=None):
         self.client = llm_client
         self.sample_provider = sample_provider or HFSufficiencySampleProvider()
+        self.prompt_name = prompt_name or "few-shot"
         self.dataset_name = getattr(
             self.sample_provider, "dataset_id", "JAMM032/hotpotqa-sufficiency"
         )
@@ -47,6 +49,8 @@ class SufficiencyPipeline:
             "run_status": "in_progress",
             "run_started_at": started_at.isoformat(),
             "dataset": self.dataset_name,
+            "prompt_template_name": self.prompt_name,
+            "prompt_template": self.prompt_handler.template_path.read_text(encoding="utf-8-sig").strip(),
             "dataset_split": dataset_split,
             "input_file": str(getattr(self.sample_provider, "input_file", "")) or None,
             "limit": limit,
@@ -121,18 +125,40 @@ if __name__ == "__main__":
     parser.add_argument('--limit', '-l', default=10, type=int,
                         help='number of sufficiency examples to run')
     parser.add_argument('--input-file', help='JSONL with locally generated sufficiency variants')
+    parser.add_argument('--prompt-template', choices=['zero-shot', 'few-shot', 'both'],
+                        help='sufficiency template(s); local input defaults to zero-shot')
     args = parser.parse_args()
 
     llm = LLMClient(**MODELS[args.model])
     if args.input_file:
         provider = JsonlSufficiencySampleProvider(args.input_file)
+        selected_templates = args.prompt_template or "zero-shot"
+        few_shot_examples = provider.few_shot_examples
+    else:
+        provider = HFSufficiencySampleProvider()
+        selected_templates = args.prompt_template or "few-shot"
+        few_shot_examples = (
+            list(provider.get_samples("train", 3))
+            if selected_templates in ("few-shot", "both") else []
+        )
+
+    template_names = (
+        ["zero-shot", "few-shot"]
+        if selected_templates == "both" else [selected_templates]
+    )
+    for template_name in template_names:
+        template_file = (
+            "sufficiency.txt" if template_name == "zero-shot" else "few-shot.txt"
+        )
         handler = SufficiencyPromptHandler(
-            llm, template_path=TEMPLATES_DIR / "sufficiency" / "sufficiency.txt",
-            examples=[],
+            llm,
+            template_path=TEMPLATES_DIR / "sufficiency" / template_file,
+            examples=few_shot_examples if template_name == "few-shot" else [],
         )
         pipeline = SufficiencyPipeline(
-            llm, sample_provider=provider, prompt_handler=handler
+            llm, sample_provider=provider, prompt_handler=handler,
+            prompt_name=template_name,
         )
-        pipeline.run("report_holdout_seed142", args.limit)
-    else:
-        SufficiencyPipeline(llm).run(args.dataset, args.limit)
+        print(f"Running sufficiency template: {template_name}")
+        split_name = "report_holdout_seed142" if args.input_file else args.dataset
+        pipeline.run(split_name, args.limit)

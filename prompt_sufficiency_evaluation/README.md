@@ -17,10 +17,10 @@ Use `--context-key hes --prompt few-shot` to run only the selected few-shot prom
 Run sufficiency classification on variants derived from the same source questions:
 
 ```powershell
-python -m structure.src.prompts.sufficiency_pipeline --model groq --input-file prompt_sufficiency_evaluation/report_holdout_sufficiency_variants.jsonl --limit 2994
+python -m structure.src.prompts.sufficiency_pipeline --model groq --input-file prompt_sufficiency_evaluation/report_holdout_sufficiency_variants.jsonl --prompt-template both --limit 2994
 ```
 
-The variants comprise 998 all-gold, 998 some-gold, and 998 no-gold evidence cases. Two source questions with more than five gold supporting-fact pairs are skipped by the existing builder. For these local inputs, the runner uses the zero-shot sufficiency template to avoid using evaluation questions as demonstrations. `answer` is the sufficiency label; `original_answer` is the HotPotQA answer.
+The variants comprise 998 all-gold, 998 some-gold, and 998 no-gold evidence cases. Two source questions with more than five gold supporting-fact pairs are skipped by the existing builder. `--prompt-template both` runs the zero-shot and few-shot templates on the same variants; the local JSONL includes three few-shot examples (one sufficient and two insufficient) from distinct questions in the separate ranker-training pool, outside the 1,000 evaluation questions. With local input and no template option, the runner defaults to zero-shot. `answer` is the sufficiency label; `original_answer` is the HotPotQA answer.
 
 For each prompt template, the prompt runner saves a uniquely named JSON result and an append-only JSONL checkpoint under `structure/outputs/prompt_results/`. The JSON includes the exact template and rendered prompt per sample, few-shot example IDs and contents, raw model reply, parsed prediction, gold answer, per-sample and aggregate EM/F1, response token usage and finish metadata when the provider returns it, request model/endpoint and defaulted generation parameters, latency, and run timestamps. The JSONL checkpoint flushes after every completed sample; if a run is interrupted, completed responses remain there and no final JSON is written for that unfinished template.
 

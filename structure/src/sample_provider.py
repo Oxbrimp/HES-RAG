@@ -90,6 +90,15 @@ class JsonlSufficiencySampleProvider:
     def __init__(self, input_file):
         self.input_file = Path(input_file)
         self.dataset_id = self.input_file.name
+        self.few_shot_examples = []
+        with self.input_file.open(encoding="utf-8") as source:
+            first_line = next((line for line in source if line.strip()), None)
+        if first_line:
+            raw_examples = json.loads(first_line).get("few_shot_examples", [])
+            self.few_shot_examples = [
+                (example["sample"], example["evidence"])
+                for example in raw_examples
+            ]
 
     def get_samples(self, dataset_split, limit):
         count = 0
