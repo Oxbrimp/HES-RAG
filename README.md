@@ -17,8 +17,13 @@ source env/bin/activate
 
 # 2. Install Dependencies
 * While inside your virutal environment at the root of the directory, please run the following : 
+**Windows**
 ```
 pip install -r .\requirements.txt
+```
+**Mac / Linux**
+```
+pip install -r requirements.txt
 ```
 
 # 3. To configure the Mistral API (optional step & only needed for answer generation)
@@ -45,12 +50,22 @@ python .\structure\miscellaneous\huggingface_uploader.py upload --repo Oxbrimp/h
 * please note, proper authentication is needed when uploading to said directory, if you wish to upload to your own, please change my username **Oxbrimp**, to your corresponding HF username.
 
 * And we downloaded then verified their existence using : 
+**windows**
 ```
-python .\structure\miscellaneous\huggingface_uploader.py download --repo YOUR_USERNAME/hes-rag-hotpotqa-cache
+python .\structure\miscellaneous\huggingface_uploader.py download --repo Oxbrimp/hes-rag-hotpotqa-cache
 ```
 ```
 python .\structure\miscellaneous\huggingface_uploader.py verify
 ```
+
+**Mac / Linux**
+```
+python structure/miscellaneous/huggingface_uploader.py download --repo Oxbrimp/hes-rag-hotpotqa-cache --force
+```
+```
+python structure/miscellaneous/huggingface_uploader.py verify
+```
+
 * *we advise, before running (4), to run the verify and ensure you have **all** valid files in your directory*
 
 **NOTE : By doing this step, and then running (4), it will substantially speed up the process, for you would already have the required files within the directory; the system will no longer need to generate them**
@@ -60,9 +75,16 @@ python .\structure\miscellaneous\huggingface_uploader.py verify
 # 4. Standard RAG Evaluation
 * To evaluate dense retrieval using BM25 & the Hybrid RRF using 1,000 held-out HotpotQA Train questions please run the following : 
 
+**Windows**
 ```
 python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --out .\Standard_RAG_Evaluation\                        
 ```
+
+**Mac / Linux**
+```
+python structure/src/evaluation_baselines.py --rag-module structure/src/rag_pipeline.py --data heldout --holdout 1000 --out Standard_RAG_Evaluation
+```
+
 - If you include the '--e2e' argument, MISTRALai will be used in Tandem 
 - Please note : If you receive an error : Ie : "No datasets import available", this means you need to re-enter your virtual environment, this can be done at step **(1)**
 - If you have already ran this pipeline before, the **cached** documents will be used to re-run evaluation.
@@ -84,8 +106,13 @@ python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_
 
 # 5. HES-RAG Evaluation
 * To train the supervised HES re-ranker using 20,000 training questions and evaluate on the same 1,000 held-out questions. Please run the following code : 
+**Windows**
 ```
-python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_Rag_Evaluation   
+python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_RAG_Evaluation   
+```
+**Mac / Linux**
+```
+python structure/src/hybrid_pipeline.py --rag-module structure/src/rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_RAG_Evaluation   
 ```
 
 * This pipeline will evaluate four retrieval configurations **ablation considered here** : 
@@ -103,15 +130,20 @@ python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipel
 - hes_run_config.json
 - holdout_ids.json
 - Trained HES classifier checkpoints (.joblib)
-**Results are saved to hes_rag_evaluation/.**
+**Results are saved to Hes_RAG_evaluation/.**
 
 
 *Please note: We heavily advise running these on a workstation with an available GPU for speed, however, the program is suited to run on CPU-only systems too*
 
 # 6. To Generate HES-RAG Figures and Ablation Results
 * Once the figures have been created, please run the following to generate additional metrics / figures
+**Windows**
 ```
-python .\Hes_Rag_Evaluation\hes_diagram_generator.py
+python .\Hes_RAG_Evaluation\hes_diagram_generator.py
+```
+**Mac / Linux**
+```
+python Hes_RAG_Evaluation/hes_diagram_generator.py
 ```
 
 * Running this code will generate the following documents :
@@ -128,6 +160,7 @@ python .\Hes_Rag_Evaluation\hes_diagram_generator.py
 * To confirm reproducibility between the experiments, for both Standard RAG and HES-RAG, they should use the same 1,000 held-out questions
 * We attain this result by using NumPy's random generator with Seed 142
 * For you to **verify yourself** that this is the case, please run the following code : 
+
 ```
 python -c "import json; a=json.load(open('standard_rag_evaluation/holdout_ids.json')); b=json.load(open('hes_rag_evaluation/holdout_ids.json')); print('Identical:', a==b, 'Questions:', len(a))"
 ```
@@ -233,7 +266,7 @@ python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_
 ```
 * For the HES-RAG (modified) pipeline
 ```
-python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out hes_rag_evaluation
+python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_RAG_evaluation
 ```
 
 **Structure / Directory Notes**
@@ -241,7 +274,7 @@ python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipel
 
 
 **ABLATION RESULTS**
-* Ablation will be handled in hes_rag_evaluation/hes_diagram_generator.py
+* Ablation will be handled in Hes_RAG_evaluation/hes_diagram_generator.py
 * Within this directory there will be a functioned "generate_ablation_analysis"
 * **relevant ablation files** : hes_ablation_results.csv & hes_feature_contributions.csv
 
