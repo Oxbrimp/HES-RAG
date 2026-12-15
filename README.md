@@ -3,7 +3,7 @@
 **Execution Instructions** 
 * Please refer to this section for a comprehensive guide on how to test our system in the same fashion of the paper
 
-1. Create & Activate a Virtual Environment
+# 1. Create & Activate a Virtual Environment
 **Windows**
 ```
 python3 -m venv env
@@ -15,13 +15,13 @@ python3 -m venv env
 source env/bin/activate
 ```
 
-2. Install Dependencies
+# 2. Install Dependencies
 * While inside your virutal environment at the root of the directory, please run the following : 
 ```
 python -m pip install -r requirements
 ```
 
-3. To configure the Mistral API (optional step - but highly recommended)
+# 3. To configure the Mistral API (optional step - but highly recommended)
 * A mistral key is required when generating answers using a Mistral System, though Qwen is heavily used in this architecture too. 
 * Retrieval-only evaluation shouldn't require an API key
 **Windows**
@@ -33,7 +33,7 @@ $env:MISTRAL_API_KEY = "API_KEY_HERE_PLEASE"
 export MISTRAL_API_KEY="API_KEY_HERE_PLEASE"
 ```
 
-4. Standard RAG Evaluation
+# 4. Standard RAG Evaluation
 * To evaluate dense retrieval using BM25 & the Hybrid RRF using 1,000 held-out HotpotQA Train questions please run the following : 
 
 ```
@@ -57,7 +57,7 @@ python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_
 **Results are saved to standard_rag_evaluation/.**
 
 
-5. HES-RAG Evaluation
+# 5. HES-RAG Evaluation
 * To train the supervised HES re-ranker using 20,000 training questions and evaluate on the same 1,000 held-out questions. Please run the following code : 
 ```
 python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_Rag_Evaluation   
@@ -83,7 +83,7 @@ python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipel
 
 *Please note: We heavily advise running these on a workstation with an available GPU for speed, however, the program is suited to run on CPU-only systems too*
 
-6. To Generate HES-RAG Figures and Ablation Results
+# 6. To Generate HES-RAG Figures and Ablation Results
 * Once the figures have been created, please run the following to generate additional metrics / figures
 ```
 python .\Hes_Rag_Evaluation\hes_diagram_generator.py
@@ -99,7 +99,7 @@ python .\Hes_Rag_Evaluation\hes_diagram_generator.py
 - hes_recall_k_results.csv
 
 
-7. Confirmation of evaluation reproducibility
+# 7. Confirmation of evaluation reproducibility
 * To confirm reproducibility between the experiments, for both Standard RAG and HES-RAG, they should use the same 1,000 held-out questions
 * We attain this result by using NumPy's random generator with Seed 142
 * For you to **verify yourself** that this is the case, please run the following code : 
