@@ -29,9 +29,9 @@ def train(prepared_dir, run_name, out_root="/kaggle/working", max_steps=-1):
         train_dataset=train_dataset,
         args=SFTConfig(
             dataset_text_field="text",
-            max_seq_length=config.MAX_SEQ_LEN,
+            max_seq_length=config.MAX_SEQ_LEN,   # Unsloth packs short rows by default (see its log)
             per_device_train_batch_size=config.BATCH_SIZE,
-            gradient_accumulation_steps=config.GRAD_ACCUM,
+            gradient_accumulation_steps=config.GRAD_ACCUM,   # with packing Unsloth changes 2 x 8 to 2 x 4 (about 15 documents per step)
             warmup_steps=config.WARMUP_STEPS,
             num_train_epochs=1,
             max_steps=max_steps,

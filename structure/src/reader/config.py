@@ -41,6 +41,6 @@ LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", 
 
 # training 
 BATCH_SIZE = 2
-GRAD_ACCUM = 8
+GRAD_ACCUM = 8   # value passed to the trainer; Unsloth packing turns 2 x 8 into 2 x 4 (see the training logs)
 LEARNING_RATE = 2e-4
 WARMUP_STEPS = 10
