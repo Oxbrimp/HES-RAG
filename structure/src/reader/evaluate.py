@@ -32,10 +32,11 @@ def to_titles(pairs, paragraphs):
         except (TypeError, ValueError, IndexError):
             continue
 
-        paragraph_bounds_ok = paragraph_number >= 1 and paragraph_number <= len(paragraphs)
-        sentence_bounds_ok = sentence_number >= 0 and sentence_number < len(paragraphs[paragraph_number - 1]["sentences"])
-        if paragraph_bounds_ok and sentence_bounds_ok:
-            facts.append([paragraphs[paragraph_number - 1]["title"], sentence_number])
+        if not 1 <= paragraph_number <= len(paragraphs):
+            continue
+        paragraph = paragraphs[paragraph_number - 1]
+        if 0 <= sentence_number < len(paragraph["sentences"]):
+            facts.append([paragraph["title"], sentence_number])
     return facts
 
 
