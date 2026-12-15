@@ -14,8 +14,9 @@ class PromptPipeline:
         self.client: LLMClient = llm_client
         self.sample_provider = sample_provider or HotPotSampleProvider()
         self.prompt_handler = prompt_handler or PromptHandler(
-            llm_client, self.sample_provider.data_loader, examples,
+            llm_client, getattr(self.sample_provider, "data_loader", None), examples,
             exclude_ids=getattr(self.sample_provider, "sample_ids", set()),
+            example_records=getattr(self.sample_provider, "few_shot_examples", None),
         )
         self.evaluator = evaluator or PromptEvaluator()
 
@@ -27,12 +28,11 @@ class PromptPipeline:
         for prompt_name, template in self.prompt_handler.load_prompts().items():
             print(f'Running prompt template: {prompt_name}')
             sample_results = []
-            data_loader = getattr(self.prompt_handler, "data_loader", None)
-            train_data = getattr(data_loader, "train_data", None)
-            example_indices = getattr(self.prompt_handler, "example_indicies", [])
+            few_shot_ids = getattr(self.prompt_handler, "example_ids", [])
             output_path = self.evaluator.output_path(
                 dataset_split, limit, prompt_name, self.client.model, run_id
             )
+            output_path.parent.mkdir(parents=True, exist_ok=True)
             checkpoint_path = output_path.with_suffix(".jsonl")
             template_started = time.perf_counter()
             run_metadata = {
@@ -47,10 +47,7 @@ class PromptPipeline:
                 "model": self.client.model,
                 "prompt_template": template,
                 "prompt_template_name": prompt_name,
-                "few_shot_example_ids": [
-                    str(train_data[index]["id"])
-                    for index in example_indices
-                ] if "{examples}" in template and train_data is not None else [],
+                "few_shot_example_ids": few_shot_ids if "{examples}" in template else [],
                 "few_shot_seed": 42 if "{examples}" in template else None,
                 "generation_settings": {
                     "temperature": "provider default (omitted from request)",

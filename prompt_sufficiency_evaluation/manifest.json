@@ -21,13 +21,23 @@
   "files": {
     "report_holdout_prompt_top5.jsonl": {
       "rows": 1000,
-      "bytes": 6706858,
-      "sha256": "bbcef72743af06aa19834627d7bdd98c421e82ee18eec143317eb588d9ec250a"
+      "bytes": 6708400,
+      "sha256": "6476770fd7431fe2cf89836d9e7af2fc4cba7566106da3adc686fdc60aad3784"
     },
     "report_holdout_sufficiency_variants.jsonl": {
       "rows": 2994,
       "bytes": 19668697,
       "sha256": "d0cf8bfcdb752fe9ebda46e558f94584bbd656491630af954cda0953223b49f2"
     }
+  },
+  "few_shot_examples": {
+    "count": 3,
+    "ids": [
+      "5a73a96e554299623ed4ac0d",
+      "5ac43dbf5542997ea680ca3c",
+      "5a88c1be554299206df2b362"
+    ],
+    "seed": 42,
+    "sampled_from": "HotPotQA train outside the 1,000 held-out evaluation IDs"
   }
 }

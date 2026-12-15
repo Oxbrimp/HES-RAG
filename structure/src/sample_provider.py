@@ -57,12 +57,15 @@ class JsonlPromptSampleProvider:
     def __init__(self, input_file, context_key="hybrid_rrf", data_loader=None):
         self.input_file = Path(input_file)
         self.context_key = context_key
-        self.data_loader = data_loader or HotPotSampleProvider().data_loader
         self.samples = []
+        self.few_shot_examples = []
         with self.input_file.open(encoding="utf-8") as source:
             for line in source:
                 if line.strip():
-                    self.samples.append(json.loads(line))
+                    sample = json.loads(line)
+                    if not self.few_shot_examples and sample.get("few_shot_examples"):
+                        self.few_shot_examples = sample["few_shot_examples"]
+                    self.samples.append(sample)
         self.sample_ids = {str(sample["id"]) for sample in self.samples}
 
     def get_samples(self, dataset_split, limit):

@@ -12,17 +12,29 @@ SEED = 42
 
 
 class PromptHandler:
-    def __init__(self, llm_client, data_loader, examples=3, exclude_ids=None):
+    def __init__(self, llm_client, data_loader=None, examples=3, exclude_ids=None,
+                 example_records=None):
         self.client = llm_client
         self.data_loader = data_loader
-        excluded = {str(qid) for qid in (exclude_ids or set())}
-        eligible = [
-            index for index, qid in enumerate(self.data_loader.train_data["id"])
-            if str(qid) not in excluded
-        ]
-        if examples > len(eligible):
-            raise ValueError("Not enough non-evaluation training examples for few-shot prompts")
-        self.example_indicies = random.Random(SEED).sample(eligible, examples)
+        self.example_records = example_records
+        if example_records is not None:
+            self.example_ids = [str(sample["id"]) for sample in example_records]
+            self.example_indicies = []
+        else:
+            if data_loader is None:
+                raise ValueError("A data loader or saved few-shot examples is required")
+            excluded = {str(qid) for qid in (exclude_ids or set())}
+            eligible = [
+                index for index, qid in enumerate(self.data_loader.train_data["id"])
+                if str(qid) not in excluded
+            ]
+            if examples > len(eligible):
+                raise ValueError("Not enough non-evaluation training examples for few-shot prompts")
+            self.example_indicies = random.Random(SEED).sample(eligible, examples)
+            self.example_ids = [
+                str(self.data_loader.train_data[index]["id"])
+                for index in self.example_indicies
+            ]
 
     @staticmethod
     def load_prompts(directory=PROMPTS_DIR):
@@ -52,12 +64,24 @@ class PromptHandler:
         few_shot_examples = []
         if "{examples}" in template:
             examples = ''
-            for ex_idx in self.example_indicies:
-                sample = self.data_loader.get_sample(ex_idx, 'train')
-
-                ex_context = get_supporting_facts(sample['supporting_facts'], sample['context'])
-                ex_question = sample['question']
-                ex_answer = sample['answer']
+            if self.example_records is not None:
+                examples_source = self.example_records
+            else:
+                examples_source = []
+                for ex_idx in self.example_indicies:
+                    sample = self.data_loader.get_sample(ex_idx, 'train')
+                    examples_source.append({
+                        "id": sample["id"],
+                        "context": get_supporting_facts(
+                            sample['supporting_facts'], sample['context']
+                        ),
+                        "question": sample['question'],
+                        "answer": sample['answer'],
+                    })
+            for sample in examples_source:
+                ex_context = sample["context"]
+                ex_question = sample["question"]
+                ex_answer = sample["answer"]
                 few_shot_examples.append({
                     "id": str(sample["id"]),
                     "context": ex_context,
@@ -158,5 +182,10 @@ class SufficiencyPromptHandler:
 
     def ask_model(self, question, documents):
         model_response = self.client.generate(self.create_prompt(question, documents))
-        decision, query = self.parse_response(model_response)
-        return decision, query, model_response
+        try:
+            decision, query = self.parse_response(model_response)
+            parse_error = None
+        except ValueError as error:
+            decision, query = "invalid", ""
+            parse_error = str(error)
+        return decision, query, model_response, parse_error
