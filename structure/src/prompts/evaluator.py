@@ -50,8 +50,10 @@ class PromptEvaluator:
                 "samples": sample_results,
             }, output_file, indent=2, ensure_ascii=False)
 
-    def output_path(self, dataset_split, limit, prompt_name, model, run_id):
+    def output_path(self, dataset_split, limit, prompt_name, model, run_id,
+                    context_key=None):
         model_name = model.replace("/", "_").replace(":", "_")
+        context_prefix = f"{context_key}_" if context_key else ""
         return OUTPUT_FOLDER / "prompt_results" / (
-            f"{dataset_split}_{limit}_{prompt_name}_{model_name}_{run_id}.json"
+            f"{dataset_split}_{limit}_{context_prefix}{prompt_name}_{model_name}_{run_id}.json"
         )

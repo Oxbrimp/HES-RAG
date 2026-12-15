@@ -39,7 +39,8 @@ class PromptPipeline:
             sample_results = []
             few_shot_ids = getattr(self.prompt_handler, "example_ids", [])
             output_path = self.evaluator.output_path(
-                dataset_split, limit, prompt_name, self.client.model, run_id
+                dataset_split, limit, prompt_name, self.client.model, run_id,
+                context_key=getattr(self.sample_provider, "context_key", None),
             )
             output_path.parent.mkdir(parents=True, exist_ok=True)
             checkpoint_path = output_path.with_suffix(".jsonl")
