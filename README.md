@@ -4,6 +4,7 @@
 * Please refer to this section for a comprehensive guide on how to test our system in the same fashion of the paper
 
 # 1. Create & Activate a Virtual Environment
+
 **Windows**
 ```
 python3 -m venv env
@@ -17,6 +18,7 @@ source env/bin/activate
 
 # 2. Install Dependencies
 * While inside your virutal environment at the root of the directory, please run the following : 
+
 **Windows**
 ```
 pip install -r .\requirements.txt
@@ -29,6 +31,7 @@ pip install -r requirements.txt
 # 3. To configure the Mistral API (optional step & only needed for answer generation)
 * A mistral key is required when generating answers using a Mistral System, though Qwen is heavily used in this architecture too. 
 * Retrieval-only evaluation shouldn't require an API key
+
 **Windows**
 ```
 $env:MISTRAL_API_KEY = "API_KEY_HERE_PLEASE"
@@ -49,7 +52,8 @@ python .\structure\miscellaneous\huggingface_uploader.py upload --repo Oxbrimp/h
 ```
 * please note, proper authentication is needed when uploading to said directory, if you wish to upload to your own, please change my username **Oxbrimp**, to your corresponding HF username.
 
-* And we downloaded then verified their existence using : 
+* And we **downloaded** then **verified** their existence using : 
+
 **windows**
 ```
 python .\structure\miscellaneous\huggingface_uploader.py download --repo Oxbrimp/hes-rag-hotpotqa-cache
@@ -84,6 +88,14 @@ python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_
 ```
 python structure/src/evaluation_baselines.py --rag-module structure/src/rag_pipeline.py --data heldout --holdout 1000 --out Standard_RAG_Evaluation
 ```
+**If you are having problems running the above on Mac / Linux**
+* **then please run the following, then try again:**
+```
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false
+``
 
 - If you include the '--e2e' argument, MISTRALai will be used in Tandem 
 - Please note : If you receive an error : Ie : "No datasets import available", this means you need to re-enter your virtual environment, this can be done at step **(1)**
@@ -106,10 +118,12 @@ python structure/src/evaluation_baselines.py --rag-module structure/src/rag_pipe
 
 # 5. HES-RAG Evaluation
 * To train the supervised HES re-ranker using 20,000 training questions and evaluate on the same 1,000 held-out questions. Please run the following code : 
+
 **Windows**
 ```
 python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_RAG_Evaluation   
 ```
+
 **Mac / Linux**
 ```
 python structure/src/hybrid_pipeline.py --rag-module structure/src/rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_RAG_Evaluation   
