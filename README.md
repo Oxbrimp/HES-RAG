@@ -1,12 +1,136 @@
-# Initial Structure - Branch 
-* Improving Multi-Hop Open QA using Hybrid Retreival & Supervised Fine-Tuning of LLMs
+# HES-RAG : Heuristic Evaluated Supervised Retrieval-Augmented Generation
 
-- RAG (Retrieval-Augmented Generation) is the starting baseline of comparison to the hybrid model. The Wikipedia Corpus provided by HotSpotQA is used.
 
-- Investigation entails if combining hybrid document retrieval with domain-adapted LLM fine-tuning improves the reliability (and accuracy) of multi-hop question answering
+
+
+**Execution Instructions** 
+* Please refer to this section for a comprehensive guide on how to test our system in the same fashion of the paper
+
+1. Create & Activate a Virtual Environment
+**Windows**
+```
+python3 -m venv env
+.\env\Scripts\activate
+```
+**Mac / Linux**
+```
+python3 -m venv env
+source env/bin/activate
+```
+
+2. Install Dependencies
+* While inside your virutal environment at the root of the directory, please run the following : 
+```
+python -m pip install -r requirements
+```
+
+3. To configure the Mistral API (optional step - but highly recommended)
+* A mistral key is required when generating answers using a Mistral System, though Qwen is heavily used in this architecture too. 
+* Retrieval-only evaluation shouldn't require an API key
+**Windows**
+```
+$env:MISTRAL_API_KEY = "API_KEY_HERE_PLEASE"
+```
+**Mac / Linux**
+```
+export MISTRAL_API_KEY="API_KEY_HERE_PLEASE"
+```
+
+4. Standard RAG Evaluation
+* To evaluate dense retrieval using BM25 & the Hybrid RRF using 1,000 held-out HotpotQA Train questions please run the following : 
+
+```
+python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --out .\Standard_RAG_Evaluation\                        
+```
+- Please note : If you receive an error : Ie : "No datasets import available", this means you need to re-enter your virtual environment, this can be done at step **(1)**
+- If you have already ran this pipeline before, the **cached** documents will be used to re-run evaluation.
+
+* Running this code will generate the following documents :
+- retrieval_summary.csv
+- retrieval_per_question.csv
+- retrieval_by_group.csv
+- hop_recall.csv
+- complementarity.csv
+- failure_cases.json
+- retrieved_dense.json
+- retrieved_bm25.json
+- retrieved_hybrid.json
+- holdout_ids.json
+- Retrieval figures in PNG/PDF format
+**Results are saved to standard_rag_evaluation/.**
+
+
+5. HES-RAG Evaluation
+* To train the supervised HES re-ranker using 20,000 training questions and evaluate on the same 1,000 held-out questions. Please run the following code : 
+```
+python .\structure\src\hybrid_pipeline.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --ranker-train 20000 --depth 100 --pool 15 --top 50 --out Hes_Rag_Evaluation   
+```
+
+* This pipeline will evaluate four retrieval configurations **ablation considered here** : 
+- The **hybrid RRF baseline**
+- The **HES-Ret** : Retrieval features (only)
+- The **HES-Lex** : Retrieval and Lexical Features
+- The **HES-Full** : The full Retrieval, Lexical and Bridge Features
+
+* Running this code will generate the following documents : 
+- retrieved_hybrid_pool_order.json
+- retrieved_hes_ret.json
+- retrieved_hes_lex.json
+- retrieved_hes.json
+- hes_metrics.csv
+- hes_run_config.json
+- holdout_ids.json
+- Trained HES classifier checkpoints (.joblib)
+**Results are saved to hes_rag_evaluation/.**
+
+
+*Please note: We heavily advise running these on a workstation with an available GPU for speed, however, the program is suited to run on CPU-only systems too*
+
+6. To Generate HES-RAG Figures and Ablation Results
+* Once the figures have been created, please run the following to generate additional metrics / figures
+```
+python .\Hes_Rag_Evaluation\hes_diagram_generator.py
+```
+
+* Running this code will generate the following documents :
+- hes_recall_curves.png
+- hes_recall_curves.pdf
+- hes_recall_at_5.png
+- hes_recall_at_5.pdf
+- hes_ablation_results.csv
+- hes_feature_contributions.csv
+- hes_recall_k_results.csv
+
+
+7. Confirmation of evaluation reproducibility
+* To confirm reproducibility between the experiments, for both Standard RAG and HES-RAG, they should use the same 1,000 held-out questions
+* We attain this result by using NumPy's random generator with Seed 142
+* For you to **verify yourself** that this is the case, please run the following code : 
+```
+python -c "import json; a=json.load(open('standard_rag_evaluation/holdout_ids.json')); b=json.load(open('hes_rag_evaluation/holdout_ids.json')); print('Identical:', a==b, 'Questions:', len(a))"
+```
+
+* Expected Output would be : 'Identical: True Questions: 1000'
+
+
+# Reproducibility Notes
+
+- Random seed: 142
+- Held-out evaluation questions: 1,000
+- HES training questions: 20,000
+- Dense retrieval depth: 100
+- BM25 retrieval depth: 100
+- RRF constant: 60
+- HES reranking pool: 15 paragraphs
+- Reader context: Top five paragraphs
+
+
+
+
+# Additional Disclosures
+
 
 **For Testing : Please use random seed 142 for reproducibility**
-
 **Calling Entry Point Main.py**
 * (ie): For a training loop using the pipeline, and a 'RAG' system
 ```

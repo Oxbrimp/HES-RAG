@@ -9,5 +9,5 @@ faiss-cpu
 mistralai
 sentence_transformers
 bm25s
-
+scikit-learn
 joblib

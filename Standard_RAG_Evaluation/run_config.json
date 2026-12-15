@@ -16,8 +16,8 @@
   "rrf_c": 60,
   "depth": 100,
   "timing_seconds": {
-    "dense": 1.74,
-    "bm25": 7.8,
+    "dense": 2.01,
+    "bm25": 7.56,
     "fusion": 0.09
   },
   "failure_bucket_sizes": {
