@@ -21,7 +21,7 @@ source env/bin/activate
 pip install -r .\requirements.txt
 ```
 
-# 3. To configure the Mistral API (optional step - but highly recommended)
+# 3. To configure the Mistral API (optional step & only needed for answer generation)
 * A mistral key is required when generating answers using a Mistral System, though Qwen is heavily used in this architecture too. 
 * Retrieval-only evaluation shouldn't require an API key
 **Windows**
@@ -33,6 +33,29 @@ $env:MISTRAL_API_KEY = "API_KEY_HERE_PLEASE"
 export MISTRAL_API_KEY="API_KEY_HERE_PLEASE"
 ```
 Mistral is only invoked when answer generation is explicitly requested, such as through the --e2e argument.
+
+# 3.5. Quick File Retrieval
+* As a **quality of life step**, you can skip the long waiting times for generating the data and use the **already uploaded** data from **huggingface**
+
+
+* Just as a reference, to upload data to Huggingface, we used : 
+```
+python .\structure\miscellaneous\huggingface_uploader.py upload --repo Oxbrimp/hes-rag-hotpotqa-cache
+```
+* please note, proper authentication is needed when uploading to said directory, if you wish to upload to your own, please change my username **Oxbrimp**, to your corresponding HF username.
+
+* And we downloaded then verified their existence using : 
+```
+python .\structure\miscellaneous\huggingface_uploader.py download --repo YOUR_USERNAME/hes-rag-hotpotqa-cache
+```
+```
+python .\structure\miscellaneous\huggingface_uploader.py verify
+```
+* *we advise, before running (4), to run the verify and ensure you have **all** valid files in your directory*
+
+**NOTE : By doing this step, and then running (4), it will substantially speed up the process, for you would already have the required files within the directory; the system will no longer need to generate them**
+
+
 
 # 4. Standard RAG Evaluation
 * To evaluate dense retrieval using BM25 & the Hybrid RRF using 1,000 held-out HotpotQA Train questions please run the following : 
