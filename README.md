@@ -18,7 +18,7 @@ source env/bin/activate
 # 2. Install Dependencies
 * While inside your virutal environment at the root of the directory, please run the following : 
 ```
-python -m pip install -r requirements
+pip install -r .\requirements.txt
 ```
 
 # 3. To configure the Mistral API (optional step - but highly recommended)
@@ -32,6 +32,7 @@ $env:MISTRAL_API_KEY = "API_KEY_HERE_PLEASE"
 ```
 export MISTRAL_API_KEY="API_KEY_HERE_PLEASE"
 ```
+Mistral is only invoked when answer generation is explicitly requested, such as through the --e2e argument.
 
 # 4. Standard RAG Evaluation
 * To evaluate dense retrieval using BM25 & the Hybrid RRF using 1,000 held-out HotpotQA Train questions please run the following : 
@@ -39,6 +40,7 @@ export MISTRAL_API_KEY="API_KEY_HERE_PLEASE"
 ```
 python .\structure\src\evaluation_baselines.py --rag-module .\structure\src\rag_pipeline.py --data heldout --holdout 1000 --out .\Standard_RAG_Evaluation\                        
 ```
+- If you include the '--e2e' argument, MISTRALai will be used in Tandem 
 - Please note : If you receive an error : Ie : "No datasets import available", this means you need to re-enter your virtual environment, this can be done at step **(1)**
 - If you have already ran this pipeline before, the **cached** documents will be used to re-run evaluation.
 

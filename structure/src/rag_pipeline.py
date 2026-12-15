@@ -1,5 +1,4 @@
 # Relevant imports to handling Mistral Config.
-from mistralai import Mistral
 import os 
 import bm25s # Used instead of bm25 as it would be too slow on corpus of this size
 
@@ -55,14 +54,31 @@ class RagPipeline:
         #doc_ids, scores = self.bm25.retrieve(query_tokens, k=k)
 
 
-    @property 
+    @property
     def client(self):
         if self._client is None:
+
+            # Check for the optional API key.
             api_key = os.getenv("MISTRAL_API_KEY")
 
             if not api_key:
-                raise ValueError("MISTRAL_API_KEY Environment not defined")
+                raise RuntimeError(
+                    "Mistral API key not configured. "
+                    "Set MISTRAL_API_KEY to enable answer generation."
+                )
+
+            # Import Mistral only when needed.
+            try:
+                from mistralai import Mistral
+
+            except ImportError as error:
+                raise RuntimeError(
+                    "Mistral package not installed. "
+                    "Install it using: python -m pip install mistralai"
+                ) from error
+
             self._client = Mistral(api_key=api_key)
+
         return self._client
 
         """
@@ -404,15 +420,40 @@ if __name__ == "__main__":
 
     sample = rag.data_loader.get_sample(1) # For Testing only
     question = sample['question']
+
+
     rag.inspect_retrieval(question)
 
-    answer = rag.generate_answer(question)
-    print('\n Generated Answer : ')
-    print(answer)
 
-    print('\n Ideal Answer')
-    print(sample['answer'])
+    #answer = rag.generate_answer(question)
+    
+    if os.getenv("MISTRAL_API_KEY"):
 
-    print("\n Supporting Titles : ")
+        try:
+            answer = rag.generate_answer(question)
+
+            print("\nGenerated Answer:")
+            print(answer)
+
+        except (ImportError, RuntimeError) as error:
+
+            print(
+                "\nSkipping Mistral answer generation:",
+                error
+            )
+
+    else:
+
+        print(
+            "\nMISTRAL_API_KEY not configured. "
+            "Skipping optional Mistral answer generation."
+        )
+
+
+    print("\nIdeal Answer:")
+    print(sample["answer"])
+
+    print("\nSupporting Titles:")
+
     for title in sample["supporting_facts"]["title"]:
         print(title)
