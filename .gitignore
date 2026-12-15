@@ -1,8 +1,13 @@
-*/.env
-venv
+# Environment variables
+**/.env
+
+# Virtual environments
+.venv/
 env/
 /env
 
 documents.pkl
 data/
 __pycache__
+
+.vscode/

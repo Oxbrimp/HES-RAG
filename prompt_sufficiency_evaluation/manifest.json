@@ -1,0 +1,62 @@
+{
+  "source_dataset": "hotpotqa/hotpot_qa (distractor)",
+  "source_split": "train",
+  "source_sample_count": 1000,
+  "holdout_seed": 142,
+  "sample_ids_file": "../hes_rag_evaluation/holdout_ids.json",
+  "prompt_contexts": {
+    "hybrid_rrf": "Top five from hes_rag_evaluation/retrieved_hybrid_pool_order.json, which matches the report HES evaluation baseline.",
+    "hes": "Top five from hes_rag_evaluation/retrieved_hes.json.",
+    "gold": "Full source paragraphs for each gold supporting title; oracle-evidence condition, not retrieved context."
+  },
+  "sufficiency_variants": {
+    "procedure": "Existing make_variants builder applied to the same 1,000 source questions.",
+    "counts": {
+      "all_gold": 998,
+      "some_gold": 998,
+      "no_gold": 998
+    },
+    "skipped_source_questions": 2
+  },
+  "files": {
+    "report_holdout_prompt_top5.jsonl": {
+      "rows": 1000,
+      "bytes": 6708400,
+      "sha256": "6476770fd7431fe2cf89836d9e7af2fc4cba7566106da3adc686fdc60aad3784"
+    },
+    "report_holdout_sufficiency_variants.jsonl": {
+      "rows": 2994,
+      "bytes": 19689347,
+      "sha256": "18d7596dd7ce3c72bd6619cff2afc28aff123370c03dc0f1f2cc3a706c244458"
+    }
+  },
+  "few_shot_examples": {
+    "count": 3,
+    "ids": [
+      "5a73a96e554299623ed4ac0d",
+      "5ac43dbf5542997ea680ca3c",
+      "5a88c1be554299206df2b362"
+    ],
+    "seed": 42,
+    "sampled_from": "HotPotQA train outside the 1,000 held-out evaluation IDs"
+  },
+  "sufficiency_few_shot_examples": {
+    "count": 3,
+    "categories": [
+      "all_gold",
+      "some_gold",
+      "no_gold"
+    ],
+    "labels": [
+      "sufficient",
+      "insufficient",
+      "insufficient"
+    ],
+    "source_ids": [
+      "5a89372855429951533612e6",
+      "5ac2a5d455429921a00ab01b",
+      "5a83168855429966c78a6b2e"
+    ],
+    "source_pool": "ranker-training subset from the report split; disjoint from the 1,000-question evaluation holdout"
+  }
+}

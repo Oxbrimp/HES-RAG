@@ -1,5 +1,3 @@
-from datasets import load_dataset
-
 # Relevant imports to handling Mistral Config.
 from mistralai import Mistral
 import os 
@@ -38,7 +36,6 @@ import huggingface_hub
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
-
 
 
 class RagPipeline:
