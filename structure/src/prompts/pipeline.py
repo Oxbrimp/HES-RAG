@@ -20,12 +20,21 @@ class PromptPipeline:
         )
         self.evaluator = evaluator or PromptEvaluator()
 
-    def run(self, dataset_split: str, limit=10):
+    def run(self, dataset_split: str, limit=10, prompt_names=None):
         sample_size = self.sample_provider.get_sample_count(dataset_split, limit)
         run_started = datetime.now(timezone.utc)
         run_id = run_started.strftime("%Y%m%dT%H%M%S%fZ")
+        templates = self.prompt_handler.load_prompts()
+        if prompt_names:
+            missing = set(prompt_names) - set(templates)
+            if missing:
+                raise ValueError(f"Unknown prompt template(s): {', '.join(sorted(missing))}")
+            templates = {
+                name: template for name, template in templates.items()
+                if name in prompt_names
+            }
 
-        for prompt_name, template in self.prompt_handler.load_prompts().items():
+        for prompt_name, template in templates.items():
             print(f'Running prompt template: {prompt_name}')
             sample_results = []
             few_shot_ids = getattr(self.prompt_handler, "example_ids", [])
@@ -124,6 +133,8 @@ if __name__ == '__main__':
     parser.add_argument('--input-file', help='JSONL with precomputed question contexts')
     parser.add_argument('--context-key', choices=['hybrid_rrf', 'hes', 'gold'], default='hybrid_rrf',
                         help='retrieved context to use from --input-file')
+    parser.add_argument('--prompt', choices=['few-shot', 'zero-shot', 'zero-shot-cot'],
+                        action='append', help='run only the selected prompt template; repeat to select multiple')
     args = parser.parse_args()
     llm = LLMClient(**MODELS[args.model])
     provider = (
@@ -132,4 +143,4 @@ if __name__ == '__main__':
     )
     p = PromptPipeline(llm_client=llm, sample_provider=provider)
     split_name = 'report_holdout_seed142' if args.input_file else args.dataset
-    p.run(split_name, args.limit)
+    p.run(split_name, args.limit, prompt_names=args.prompt)

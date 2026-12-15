@@ -10,7 +10,7 @@ Run all three prompt templates (few-shot, zero-shot, and zero-shot CoT) on the r
 python -m structure.src.prompts.pipeline --model groq --input-file prompt_sufficiency_evaluation/report_holdout_prompt_top5.jsonl --context-key hybrid_rrf --limit 1000
 ```
 
-Use `--context-key hes` to run the same questions and prompts with HES-RAG's top five, or `--context-key gold` for the full original paragraphs for the gold supporting titles (an oracle-evidence condition). Each row contains `id`, `question`, `answer`, `retrieved_contexts`, and `reference`. The `answer` and `reference` fields are for scoring only; do not include them in model prompts. Three few-shot demonstrations from training rows outside the 1,000 held-out IDs are bundled in the first JSONL row, so this evaluation input does not need to fetch HotPotQA at run time.
+Use `--context-key hes --prompt few-shot` to run only the selected few-shot prompt with HES-RAG's top five. Use `--context-key gold` for the full original paragraphs for the gold supporting titles (an oracle-evidence condition). Each row contains `id`, `question`, `answer`, `retrieved_contexts`, and `reference`. The `answer` and `reference` fields are for scoring only; do not include them in model prompts. Three few-shot demonstrations from training rows outside the 1,000 held-out IDs are bundled in the first JSONL row, so this evaluation input does not need to fetch HotPotQA at run time.
 
 ## Sufficiency + RAG
 
