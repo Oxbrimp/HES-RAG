@@ -24,7 +24,8 @@ class CorpusBuilder:
                     self.documents.append(
                         {
                             "title" : title,
-                            "text" : paragraph
+                            "text" : paragraph,
+                            "sentences": list(sent_list)
                         }
                     )
         
