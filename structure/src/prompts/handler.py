@@ -181,11 +181,30 @@ class SufficiencyPromptHandler:
         return decision, query
 
     def ask_model(self, question, documents):
-        model_response = self.client.generate(self.create_prompt(question, documents))
+        prompt = self.create_prompt(question, documents)
+        start = time.perf_counter()
+        if hasattr(self.client, "generate_with_metadata"):
+            model_response, api_metadata = self.client.generate_with_metadata(prompt)
+        else:
+            model_response = self.client.generate(prompt)
+            api_metadata = {"metadata_available": False}
+        api_metadata["latency_seconds"] = round(time.perf_counter() - start, 6)
         try:
             decision, query = self.parse_response(model_response)
             parse_error = None
         except ValueError as error:
             decision, query = "invalid", ""
             parse_error = str(error)
-        return decision, query, model_response, parse_error
+        return {
+            "decision": decision,
+            "query": query,
+            "model_response": model_response,
+            "parse_error": parse_error,
+            "prompt_text": prompt,
+            "few_shot_examples": [
+                {"question": sample["question"], "evidence": evidence,
+                 "answer": sample["answer"]}
+                for sample, evidence in self.examples
+            ],
+            "api_metadata": api_metadata,
+        }

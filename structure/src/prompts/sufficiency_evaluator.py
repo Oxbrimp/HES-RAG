@@ -12,7 +12,8 @@ class SufficiencyEvaluator:
         return prediction == answer
 
     def sample_result(self, sample, evidence, decision, query, model_response,
-                      parse_error=None):
+                      parse_error=None, prompt_text=None, few_shot_examples=None,
+                      api_metadata=None):
         result = {
             "id": sample["id"],
             "context_category": sample["context_category"],
@@ -22,6 +23,9 @@ class SufficiencyEvaluator:
             "predicted_sufficiency": decision,
             "retrieval_query": query,
             "model_response": model_response,
+            "prompt_text": prompt_text,
+            "few_shot_examples": few_shot_examples or [],
+            "api_metadata": api_metadata or {},
         }
         if parse_error:
             result["parse_error"] = parse_error

@@ -55,6 +55,13 @@ class SufficiencyPipeline:
             "input_file": str(getattr(self.sample_provider, "input_file", "")) or None,
             "limit": limit,
             "model": self.client.model,
+            "generation_settings": {
+                "temperature": "provider default (omitted from request)",
+                "max_tokens": "provider default (omitted from request)",
+                "top_p": "provider default (omitted from request)",
+                "max_retries": getattr(self.client, "max_retries", None),
+                "base_url": getattr(self.client, "base_url", None),
+            },
             "checkpoint_file": checkpoint_path.name,
         }
 
@@ -67,9 +74,7 @@ class SufficiencyPipeline:
                 self.sample_provider.get_samples(dataset_split, limit), start=1
             ):
                 try:
-                    decision, query, model_response, parse_error = self.prompt_handler.ask_model(
-                        sample["question"], evidence
-                    )
+                    generation = self.prompt_handler.ask_model(sample["question"], evidence)
                 except Exception as error:
                     checkpoint.write(json.dumps({
                         "event": "request_error",
@@ -78,16 +83,22 @@ class SufficiencyPipeline:
                     }, ensure_ascii=False) + "\n")
                     checkpoint.flush()
                     raise
-                correct_count += self.evaluator.score(decision, sample["answer"])
+                correct_count += self.evaluator.score(
+                    generation["decision"], sample["answer"]
+                )
                 result = self.evaluator.sample_result(
-                    sample, evidence, decision, query, model_response, parse_error
+                    sample, evidence, generation["decision"], generation["query"],
+                    generation["model_response"], generation["parse_error"],
+                    prompt_text=generation["prompt_text"],
+                    few_shot_examples=generation["few_shot_examples"],
+                    api_metadata=generation["api_metadata"],
                 )
                 sample_results.append(result)
                 checkpoint.write(json.dumps(
                     {"event": "sample_result", **result}, ensure_ascii=False
                 ) + "\n")
                 checkpoint.flush()
-                print(f"[{i}/{limit}] {sample['answer']} | {decision}")
+                print(f"[{i}/{limit}] {sample['answer']} | {generation['decision']}")
 
         accuracy = correct_count / len(sample_results) if sample_results else 0
         print(f'Sufficiency accuracy: {accuracy}')
