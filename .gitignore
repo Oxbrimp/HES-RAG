@@ -22,3 +22,7 @@ tuning/runs/*/adapter/
 *.npy
 *.index
 .DS_Store
+
+# local notebook runs and reproduced results
+local_run/
+reproduced/

@@ -466,7 +466,7 @@ def main():
     
     else:
         bundle = joblib.load(args.model_in)  # Only load joblib files you trust.
-        if bundle["pool"] != args.pool or bundle["depth"] != args.depth or tuple(bundle["features"]) != FEATURE_NAMES:
+        if bundle["pool"] != args.pool or bundle["depth"] != args.depth or list(bundle["features"]) != FEATURE_NAMES:
             raise ValueError("Frozen ranker pool/depth/feature configuration mismatch")
         examples = list(rag.data_loader.validation_data)
 
