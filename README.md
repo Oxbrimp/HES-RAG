@@ -95,7 +95,7 @@ export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false
-``
+```
 
 - If you include the '--e2e' argument, MISTRALai will be used in Tandem 
 - Please note : If you receive an error : Ie : "No datasets import available", this means you need to re-enter your virtual environment, this can be done at step **(1)**
@@ -181,6 +181,41 @@ python -c "import json; a=json.load(open('standard_rag_evaluation/holdout_ids.js
 
 * Expected Output would be : 'Identical: True Questions: 1000'
 
+
+# 8. Fine-tuned LLM Reader (Qwen3-4B + LoRA)
+* The reader answers a HotpotQA question from the top five retrieved paragraphs and returns one JSON object, `{"answer": "...", "supporting_facts": [[paragraph, sentence], ...]}` (paragraphs numbered from 1, sentences from 0).
+* Base model `unsloth/Qwen3-4B-Instruct-2507` in 4-bit, with a LoRA adapter (r=16, alpha=16, all attention and MLP projections), 1 epoch, learning rate 2e-4, seed 55.
+* Six adapters: two sizes (2k, 5k training questions) and three evidence mixes. `mix80` means 80% of the questions keep both gold paragraphs, 15% one and 5% none (missing evidence on purpose, as in RAFT), filled up with distractor paragraphs. `mix50` is 50/40/10, `mix100` is 100/0/0. They are public on Hugging Face as `e-p-i-t-o-m-e/reader-<size>-<mix>-s55`, no token is needed.
+* Data: held-out set of 1,000 hard train questions (the dev set is all hard), training on 2,000 or 5,000 other train questions. The dev set is not used for training or model choice.
+* Code: `structure/src/reader/`. Saved results: `tuning/runs/<run>/eval/`.
+
+**Notebooks** (each has a cell table at the top; `K-` cells run only on Kaggle, `L-` cells only locally, the others in both)
+* `reader_evaluation/reader_models_comparison.ipynb`: **local, CPU, seconds.** Reads the saved per-question results of the zero-shot baseline and the six adapters (500 held-out questions each) and redraws the comparison table and figures.
+* `ablation-eval/reader_ablation_kaggle.ipynb`: **Kaggle (T4, about 100 minutes) or local with an NVIDIA GPU.** Full pipeline ablation on 923 unseen questions: HES-RAG + fine-tuned reader (full), hybrid RRF instead of HES-RAG, untrained base model instead of the adapter, and gold paragraphs (oracle). It uses the saved retrieval results of sections 4 and 5. Without a GPU, run cell L-1.1 and then cell 6, which gives the error split from the saved files. Saved results: `ablation-eval/`. A local run writes to `ablation-eval/local_run/`.
+* `dev_results/reader_dev_kaggle.ipynb`: **Kaggle (T4, about 3 hours plus retrieval) or local with an NVIDIA GPU.** The final run on all 7,405 HotpotQA dev questions with the frozen configuration (HES-RAG top 5, adapter `5k_mix80`). The dev set is used once, so it is not expected to be re-run (the use is logged in `DEV_USAGE_LOG.txt`). Without a GPU, run cell L-1.1, then cells 4 and 5, which print the scores of the saved results. Submission file: `dev_results/eval/pred_final_dev_hes_top5.json` (official HotpotQA format).
+* `tuning/reader_train_kaggle.ipynb`: **Kaggle (T4) or local with an NVIDIA GPU.** Prepares the data, trains one adapter (choose `2k_mix50` ... `5k_mix100` in cell 2.1) and scores it on the held-out questions. Training takes about 45 minutes for 2k questions and about 2 hours for 5k, plus about 30 minutes for the evaluation, so it is not expected to be re-run. The six adapters in `tuning/runs/` were trained this way; a local run writes to `tuning/local_run/`.
+
+**Script**
+* `python -m structure.experiments.reader_reproduce 5k_mix80` re-runs one adapter (any of 2k_mix50, 2k_mix80, 2k_mix100, 5k_mix50, 5k_mix80, 5k_mix100) on the held-out questions and writes to `reproduced/`. It needs an NVIDIA GPU (`pip install -r structure/src/reader/requirements-gpu.txt`). **Without a GPU it does not run the model** (generating 1,000 answers takes hours on a CPU) and prints the scores of the saved results in `tuning/runs/<run>/eval/` instead.
+
+**Results**
+
+| Run (923 unseen questions) | EM | F1 | SP EM | SP F1 |
+|---|---|---|---|---|
+| full (HES-RAG + fine-tuned) | 64.1 | 71.4 | 38.5 | 72.3 |
+| no HES (hybrid RRF) | 59.4 | 67.0 | 32.8 | 67.9 |
+| no fine-tuning (base model) | 57.4 | 64.7 | 13.8 | 44.6 |
+| oracle (gold paragraphs) | 80.3 | 88.2 | 58.6 | 86.8 |
+
+* Dev set (7,405 questions, final run): EM 49.3, F1 61.3, SP EM 35.8, SP F1 69.5. The dev questions are all hard, and the 923 held-out questions are mixed (easy, medium, hard).
+
+**Using the reader on your own retrieved paragraphs**
+* The input is one row per question: `id`, `question` and `paragraphs`, a list of `{"title", "sentences"}`. `sentences` must be the HotpotQA sentence list, not one joined string. For scoring, a row can also have `answer`, `gold_sp` and `type`.
+* `data.from_retrieved` builds a row, `model.load_reader(config.adapter_repo(...))` loads an adapter (no argument gives the untrained base model), `model.answer` generates the replies, `evaluate.score_row` scores one reply and `evaluate.evaluate` evaluates whole files of rows. All are in `structure/src/reader/`; an NVIDIA GPU is needed to load the adapter.
+* Scoring uses `structure/src/reader/hotpot_eval.py` (the answer and supporting-fact functions of the official `hotpot_evaluate_v1.py`). Replies that are not valid JSON score 0, and prompts over 2,048 tokens count as failures.
+
+**Training code**
+* `data.prepare`, `train.train` and `evaluate.evaluate` in `structure/src/reader/`. The versions used are in `structure/src/reader/requirements-gpu.txt`. Run names are `reader_<size>_mix<share of both-gold rows>_s<seed>`. Unit tests (CPU): `structure/tests/test_reader.py`.
 
 # Reproducibility Notes
 
