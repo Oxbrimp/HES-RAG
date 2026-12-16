@@ -260,7 +260,7 @@ alterantively for windows
 env\Scripts\activate.bat
 ```
 
-## Report evaluation runs
+## Prompt evaluation runs
 
 These commands use the report's 1,000-question holdout and saved evidence in
 `prompt_sufficiency_evaluation/`. Run them from the repository root after
@@ -307,6 +307,11 @@ and 998 no-gold evidence cases.
 
 See [prompt_sufficiency_evaluation/README.md](prompt_sufficiency_evaluation/README.md)
 for details on how the saved inputs were built and the context-key options.
+
+### Generating table for gold and hes-rag comparison
+```powershell
+python structure/src/prompts/prompt_performance_table.py
+```
 
 **To Run Evaluations to obtain metrics**
 * For the standard RAG pipeline
