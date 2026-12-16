@@ -10,4 +10,15 @@ documents.pkl
 data/
 __pycache__
 
+# Vscode settings
 .vscode/
+
+# Model weights
+structure/data/models/
+*.safetensors
+tuning/runs/*/adapter/
+
+# Large data and system files
+*.npy
+*.index
+.DS_Store
