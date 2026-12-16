@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{@2} & \textbf{@5} & \textbf{@10} \\
+\midrule
+Hybrid RRF & 33.2 & 53.5 & 64.1 \\
+HES-Ret & 38.1 & 57.4 & 65.9 \\
+HES-Lex & 42.3 & 58.9 & 66.0 \\
+HES-Full & 51.6 & 64.7 & 67.9 \\
+\bottomrule
+\end{tabular}
+\caption{Both-gold Recall@$k$ (\%) on 1,000 held-out HotpotQA training questions. All gold supporting paragraphs must appear within the top $k$ retrieved results.}
+\label{tab:hes-recall-k}
+\end{table}

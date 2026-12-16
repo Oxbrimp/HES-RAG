@@ -1,0 +1,5 @@
+run,n,valid_json,em,f1,sp_em,sp_f1
+full (HES-RAG + fine-tuned),923,0.999,0.641,0.714,0.385,0.723
+no HES (hybrid RRF + fine-tuned),923,0.999,0.594,0.67,0.328,0.679
+no fine-tuning (HES-RAG + base),923,0.997,0.574,0.647,0.138,0.446
+oracle (gold paragraphs + fine-tuned),923,0.998,0.803,0.882,0.586,0.868

@@ -1,0 +1,4 @@
+feature_group,comparison,delta_recall5_pp
+Supervised reranking,hes_ret vs hybrid_rrf,3.9
+Lexical features,hes_lex vs hes_ret,1.5
+Bridge features,hes vs hes_lex,5.8
